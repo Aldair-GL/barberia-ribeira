@@ -4,6 +4,7 @@ import { Foto } from "@/components/Foto";
 import { IconoFlecha, IconoMapa, IconoTelefono, IconoWhatsapp } from "@/components/Iconos";
 import { Seccion } from "@/components/Seccion";
 import { direccionEnUnaLinea, enlaceMapa, enlaceTelefono, enlaceWhatsapp } from "@/lib/contacto";
+import { jsonLdSeguro, negocioLd } from "@/lib/datos-estructurados";
 import { duracion, precio } from "@/lib/formato";
 import { agruparHorario } from "@/lib/horario";
 import { obtenerEquipo, obtenerServicios } from "@/server/catalogo";
@@ -17,6 +18,7 @@ export default async function Inicio() {
 
   return (
     <main id="contenido">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSeguro(negocioLd(siteConfig, servicios)) }} />
       <section className={styles.portada} aria-labelledby="titulo-portada">
         <div className={styles.portadaTexto}>
           <p className={styles.antetitulo}>

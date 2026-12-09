@@ -5,12 +5,21 @@ import { variablesDeColor } from "@/config/tema";
 import { cuerpo, titulares } from "./fuentes";
 import "./globals.css";
 
-const { negocio, textos, tema } = siteConfig;
+const { negocio, textos, tema, portada } = siteConfig;
 
 export const metadata: Metadata = {
   metadataBase: new URL(negocio.url),
   title: { default: `${negocio.nombre} · ${negocio.lema}`, template: `%s · ${negocio.nombre}` },
   description: negocio.descripcion,
+  alternates: { canonical: "./" },
+  openGraph: {
+    type: "website",
+    locale: negocio.idioma.replace("-", "_"),
+    siteName: negocio.nombre,
+    images: [{ url: portada.src, alt: portada.alt }],
+  },
+  twitter: { card: "summary_large_image" },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
