@@ -1,0 +1,41 @@
+.seccion {
+  max-width: var(--ancho-pagina);
+  margin-inline: auto;
+  padding: var(--esp-7) var(--esp-4) 0;
+}
+
+.cabecera {
+  display: grid;
+  gap: var(--esp-2);
+  margin-bottom: var(--esp-6);
+  padding-top: var(--esp-3);
+  border-top: 2px solid var(--tinta);
+}
+
+.numero {
+  color: var(--acento);
+  font-size: var(--texto-s);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+.entradilla {
+  max-width: var(--ancho-texto);
+  color: var(--tinta-suave);
+}
+
+@media (min-width: 56rem) {
+  .seccion {
+    padding-top: var(--esp-8);
+  }
+
+  .cabecera {
+    grid-template-columns: 5rem 1fr;
+    align-items: baseline;
+  }
+
+  .entradilla {
+    grid-column: 2;
+  }
+}

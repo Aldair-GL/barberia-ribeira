@@ -54,6 +54,17 @@ html {
   text-size-adjust: 100%;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* al saltar a una sección, que no quede pegada al borde */
+:target {
+  scroll-margin-top: var(--esp-5);
+}
+
 body {
   min-height: 100dvh;
   background: var(--papel);
@@ -124,6 +135,58 @@ a:hover {
 ::selection {
   background: var(--acento);
   color: var(--sobre-acento);
+}
+
+/* Botones. Altura mínima de toque en todos. */
+.boton,
+.boton-secundario {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: var(--toque);
+  padding: var(--esp-2) var(--esp-5);
+  border: 1px solid transparent;
+  border-radius: var(--radio);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transicion),
+    color var(--transicion),
+    border-color var(--transicion);
+}
+
+.boton {
+  background: var(--acento);
+  color: var(--sobre-acento);
+}
+
+.boton:hover {
+  background: var(--acento-hondo);
+  color: var(--sobre-acento);
+}
+
+.boton-secundario {
+  border-color: var(--tinta);
+  color: var(--tinta);
+}
+
+.boton-secundario:hover {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.boton:disabled,
+.boton[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* en el móvil la barra de acciones tapa el final de la página */
+@media (max-width: 55.99rem) {
+  body {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
 }
 
 .saltar {

@@ -1,0 +1,48 @@
+.marco {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--filete);
+  background: var(--papel-hondo);
+}
+
+/* filete interior, como el paspartú de una lámina enmarcada */
+.marco::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid color-mix(in srgb, var(--papel) 70%, transparent);
+  pointer-events: none;
+}
+
+.marco img {
+  object-fit: cover;
+  /* un punto cálido para que fotos de origen distinto parezcan de la misma serie */
+  filter: sepia(0.12) saturate(0.92) contrast(1.02);
+}
+
+.retrato {
+  aspect-ratio: 4 / 5;
+}
+
+.apaisada {
+  aspect-ratio: 3 / 2;
+}
+
+.cuadrada {
+  aspect-ratio: 1;
+}
+
+.lamina {
+  display: grid;
+  place-items: center;
+  background-color: var(--papel-hondo);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 7px,
+    color-mix(in srgb, var(--tinta) 7%, transparent) 7px 8px
+  );
+  color: color-mix(in srgb, var(--acento) 70%, var(--papel-hondo));
+  font-family: var(--fuente-titulares-pila);
+  font-size: clamp(2.5rem, 12cqi, 6rem);
+  container-type: inline-size;
+}
