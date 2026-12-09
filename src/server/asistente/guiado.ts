@@ -21,7 +21,7 @@ export async function responderGuiado(db: Db, texto: string, ahora = new Date())
   const puntos = servicios
     .map((s) => {
       const nombre = sinTildes(s.nombre);
-      // el nombre entero cuenta más que las palabras sueltas: "corte y barba" no es "corte clásico"
+      // el nombre entero cuenta más que las palabras sueltas: "corte y barba" no es "corte con fade"
       return { s, n: nombre.split(/\s+/).filter((p) => palabras.has(p)).length + (t.includes(nombre) ? 3 : 0) };
     })
     .sort((a, b) => b.n - a.n);

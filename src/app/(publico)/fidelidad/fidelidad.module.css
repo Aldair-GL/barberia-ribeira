@@ -36,7 +36,7 @@
   padding: 0 var(--esp-3);
   border: 1px solid var(--tinta-suave);
   border-radius: var(--radio);
-  background: color-mix(in srgb, var(--papel) 30%, white);
+  background: var(--superficie);
   font-size: var(--texto-l);
   letter-spacing: 0.15em;
   text-transform: uppercase;

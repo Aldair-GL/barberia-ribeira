@@ -1,6 +1,7 @@
 import Link from "next/link";
 import siteConfig from "@config";
 import { Foto } from "@/components/Foto";
+import { Palmera } from "@/components/Palmera";
 import { IconoFlecha, IconoMapa, IconoTelefono, IconoWhatsapp } from "@/components/Iconos";
 import { Seccion } from "@/components/Seccion";
 import { direccionEnUnaLinea, enlaceMapa, enlaceTelefono, enlaceWhatsapp } from "@/lib/contacto";
@@ -15,16 +16,34 @@ export default async function Inicio() {
   const { negocio, textos, direccion, contacto, reservas, resenas } = siteConfig;
   const desde = Math.min(...servicios.map((s) => s.precioCent));
   const horasCancelar = Math.round(reservas.cancelacionHastaMin / 60);
+  // «Fade, barba y navaja. Con flow.» → la última frase va con el degradado
+  const corte = textos.heroTitulo.lastIndexOf(". ");
+  const [titulo1, titulo2] =
+    corte > 0 ? [textos.heroTitulo.slice(0, corte + 1), textos.heroTitulo.slice(corte + 2)] : [textos.heroTitulo, ""];
+  const cinta = [...servicios.map((s) => s.nombre), negocio.lema];
 
   return (
     <main id="contenido">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSeguro(negocioLd(siteConfig, servicios)) }} />
       <section className={styles.portada} aria-labelledby="titulo-portada">
+        <div className={styles.cielo} aria-hidden="true">
+          <span className={styles.sol} />
+          <Palmera className={styles.palmeraIzq} />
+          <Palmera className={styles.palmeraDer} />
+        </div>
         <div className={styles.portadaTexto}>
           <p className={styles.antetitulo}>
             {negocio.lema} · {direccion.ciudad}
           </p>
-          <h1 id="titulo-portada">{textos.heroTitulo}</h1>
+          <h1 id="titulo-portada">
+            {titulo1}
+            {titulo2 && (
+              <>
+                {" "}
+                <span className="atardecer">{titulo2}</span>
+              </>
+            )}
+          </h1>
           <p className={styles.entradilla}>{textos.heroSubtitulo}</p>
           <div className={styles.acciones}>
             <Link href="/reservar" className="boton">
@@ -49,15 +68,35 @@ export default async function Inicio() {
             </div>
           </dl>
         </div>
-        <Foto
-          src={siteConfig.portada.src}
-          alt={siteConfig.portada.alt}
-          monograma={negocio.nombreCorto.charAt(0)}
-          sizes="(min-width: 56rem) 40vw, 100vw"
-          priority
-          className={styles.portadaFoto}
-        />
+        <figure className={styles.postal}>
+          <Foto
+            src={siteConfig.portada.src}
+            alt={siteConfig.portada.alt}
+            monograma={negocio.nombreCorto.charAt(0)}
+            sizes="(min-width: 56rem) 40vw, 100vw"
+            priority
+            className={styles.portadaFoto}
+          />
+          <figcaption>
+            <span className="neon">{negocio.nombreCorto}</span>
+            <span className={styles.postalLugar}>{direccion.ciudad}</span>
+          </figcaption>
+        </figure>
       </section>
+
+      <div className={styles.cinta} aria-hidden="true">
+        <div className={styles.cintaPista}>
+          {[0, 1].map((vuelta) => (
+            <span key={vuelta}>
+              {cinta.map((t) => (
+                <span key={t}>
+                  {t} <span className={styles.estrella}>✦</span>{" "}
+                </span>
+              ))}
+            </span>
+          ))}
+        </div>
+      </div>
 
       <Seccion
         id="servicios"
@@ -70,13 +109,14 @@ export default async function Inicio() {
             <li key={s.slug}>
               <div className={styles.cartaLinea}>
                 <h3 className={styles.cartaNombre}>
+                  {/* el enlace cubre toda la tarjeta con ::after */}
                   <Link href={`/reservar?servicio=${s.slug}`}>{s.nombre}</Link>
                 </h3>
-                <span className={styles.guia} aria-hidden="true" />
                 <span className={`${styles.cartaPrecio} cifras`}>{precio(s.precioCent)}</span>
               </div>
-              <p className={styles.cartaDetalle}>
-                <span className="cifras">{duracion(s.duracionMin)}</span> · {s.descripcion}
+              <p className={styles.cartaDetalle}>{s.descripcion}</p>
+              <p className={`${styles.cartaDuracion} cifras`}>
+                {duracion(s.duracionMin)} <IconoFlecha />
               </p>
             </li>
           ))}
@@ -187,9 +227,10 @@ export default async function Inicio() {
       </Seccion>
 
       <section className={styles.cierre} aria-labelledby="titulo-cierre">
+        <Palmera className={styles.cierrePalmera} />
         <h2 id="titulo-cierre">¿Te guardamos un sillón?</h2>
         <p>Elige servicio, {textos.profesional} y hora. Te llega la confirmación al momento.</p>
-        <Link href="/reservar" className="boton">
+        <Link href="/reservar" className={styles.botonNoche}>
           Reservar cita <IconoFlecha />
         </Link>
       </section>

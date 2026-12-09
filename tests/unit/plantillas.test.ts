@@ -8,7 +8,7 @@ const base: DatosCorreo = {
   codigo: "RB-7K3QM",
   estado: "confirmada",
   servicio: "Corte y barba",
-  barbero: "Xoán",
+  barbero: "Mateo",
   inicio: new Date("2027-02-02T16:00:00Z"), // 17:00 en Madrid
   precioCent: 2400,
   enlace: "https://barberia-ribeira.vercel.app/cita/abc123",

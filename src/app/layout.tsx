@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { CSSProperties } from "react";
 import siteConfig from "@config";
 import { variablesDeColor } from "@/config/tema";
-import { cuerpo, titulares } from "./fuentes";
+import { cuerpo, rotulo, titulares } from "./fuentes";
 import "./globals.css";
 
 const { negocio, textos, tema, portada } = siteConfig;
@@ -30,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang={negocio.idioma.slice(0, 2)}
-      className={`${titulares.variable} ${cuerpo.variable}`}
+      className={`${titulares.variable} ${cuerpo.variable} ${rotulo.variable}`}
       style={variablesDeColor(tema.colores) as CSSProperties}
     >
       <body>

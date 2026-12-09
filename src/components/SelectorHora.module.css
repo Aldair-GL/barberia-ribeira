@@ -20,8 +20,8 @@
   min-height: 4rem;
   padding: var(--esp-2) 0;
   border: 1px solid var(--filete);
-  border-radius: var(--radio);
-  background: color-mix(in srgb, var(--papel) 50%, white);
+  border-radius: var(--radio-grande);
+  background: var(--superficie);
   line-height: 1.2;
   scroll-snap-align: start;
   cursor: pointer;
@@ -38,10 +38,12 @@
   font-size: var(--texto-l);
 }
 
-.dia[aria-pressed="true"] {
-  border-color: var(--acento);
+.dia[aria-pressed="true"],
+.hora[aria-pressed="true"] {
+  border-color: transparent;
   background: var(--acento);
   color: var(--sobre-acento);
+  box-shadow: 0 0 1.25rem -0.25rem var(--acento);
 }
 
 .dia[aria-pressed="true"] span:first-child {
@@ -99,18 +101,13 @@
 .hora {
   min-height: var(--toque);
   border: 1px solid var(--filete);
-  border-radius: var(--radio);
-  background: color-mix(in srgb, var(--papel) 50%, white);
+  border-radius: 999px;
+  background: var(--superficie);
   font-weight: 600;
   cursor: pointer;
 }
 
-.hora:hover {
-  border-color: var(--tinta);
-}
-
-.hora[aria-pressed="true"] {
-  border-color: var(--acento);
-  background: var(--acento);
-  color: var(--sobre-acento);
+.hora:hover,
+.dia:not(:disabled):hover {
+  border-color: var(--secundario);
 }

@@ -38,7 +38,7 @@
 .asistente {
   justify-self: start;
   border: 1px solid var(--filete);
-  background: color-mix(in srgb, var(--papel) 40%, white);
+  background: var(--superficie);
 }
 
 .usuario {
@@ -88,7 +88,7 @@
   padding: var(--esp-2) var(--esp-3);
   border: 1px solid var(--tinta-suave);
   border-radius: var(--radio);
-  background: color-mix(in srgb, var(--papel) 30%, white);
+  background: var(--superficie);
   resize: vertical;
 }
 

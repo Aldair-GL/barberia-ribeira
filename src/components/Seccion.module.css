@@ -6,18 +6,24 @@
 
 .cabecera {
   display: grid;
-  gap: var(--esp-2);
+  gap: var(--esp-3);
   margin-bottom: var(--esp-6);
-  padding-top: var(--esp-3);
-  border-top: 2px solid var(--tinta);
 }
 
+/* el número en una placa con el borde del atardecer */
 .numero {
-  color: var(--acento);
-  font-size: var(--texto-s);
-  font-weight: 600;
+  justify-self: start;
+  padding: 0.15rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(var(--papel), var(--papel)) padding-box,
+    var(--atardecer) border-box;
+  color: var(--tinta);
+  font-size: var(--texto-xs);
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
 }
 
 .entradilla {
@@ -28,14 +34,5 @@
 @media (min-width: 56rem) {
   .seccion {
     padding-top: var(--esp-8);
-  }
-
-  .cabecera {
-    grid-template-columns: 5rem 1fr;
-    align-items: baseline;
-  }
-
-  .entradilla {
-    grid-column: 2;
   }
 }

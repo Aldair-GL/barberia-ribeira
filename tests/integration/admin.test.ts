@@ -41,7 +41,7 @@ async function fallo(p: Promise<unknown>): Promise<string> {
 }
 
 let n = 0;
-function reservar(fecha: string, hora: string, barbero = "xoan") {
+function reservar(fecha: string, hora: string, barbero = "mateo") {
   n++;
   return crearReserva(
     db,
@@ -119,9 +119,9 @@ describe("agenda", () => {
     const r = await reservar("2027-02-02", "10:00");
     const lista = await citasEntre(db, en("2027-02-02", "00:00"), en("2027-02-03", "00:00"));
     const c = lista.find((x) => x.codigo === r.codigo)!;
-    expect(c).toMatchObject({ servicio: "Corte clásico", barbero: "Xoán", estado: "confirmada" });
+    expect(c).toMatchObject({ servicio: "Corte con fade", barbero: "Mateo", estado: "confirmada" });
     expect(c.cliente.email).toBe(`admin${n}@example.com`);
-    expect(await citasEntre(db, en("2027-02-02", "00:00"), en("2027-02-03", "00:00"), ids.iria)).not.toContainEqual(
+    expect(await citasEntre(db, en("2027-02-02", "00:00"), en("2027-02-03", "00:00"), ids.valentina)).not.toContainEqual(
       expect.objectContaining({ codigo: r.codigo }),
     );
   });
@@ -190,25 +190,25 @@ describe("catálogo", () => {
   it("el horario no admite franjas que se pisan y avisa de citas que quedan fuera", async () => {
     expect(
       await fallo(
-        guardarHorario(db, ids.brais!, [
+        guardarHorario(db, ids.joel!, [
           { diaSemana: 2, inicio: "16:00", fin: "20:00" },
           { diaSemana: 2, inicio: "19:00", fin: "21:00" },
         ]),
       ),
     ).toBe("zod");
 
-    await reservar("2027-02-09", "17:00", "brais"); // martes por la tarde
-    const antes = await horarioDe(db, ids.brais!);
-    await guardarHorario(db, ids.brais!, antes.filter((f) => f.diaSemana !== 2));
-    expect(await citasFueraDeHorario(db, ids.brais!, AHORA)).toBeGreaterThanOrEqual(1);
-    await guardarHorario(db, ids.brais!, antes);
-    expect(await citasFueraDeHorario(db, ids.brais!, AHORA)).toBe(0);
+    await reservar("2027-02-09", "17:00", "joel"); // martes por la tarde
+    const antes = await horarioDe(db, ids.joel!);
+    await guardarHorario(db, ids.joel!, antes.filter((f) => f.diaSemana !== 2));
+    expect(await citasFueraDeHorario(db, ids.joel!, AHORA)).toBeGreaterThanOrEqual(1);
+    await guardarHorario(db, ids.joel!, antes);
+    expect(await citasFueraDeHorario(db, ids.joel!, AHORA)).toBe(0);
   });
 
   it("un cierre quita los huecos de esos días y cuenta las citas que ya había", async () => {
-    await reservar("2027-02-10", "10:00", "iria");
+    await reservar("2027-02-10", "10:00", "valentina");
     const { afectadas } = await crearCierre(db, {
-      barberoId: ids.iria!,
+      barberoId: ids.valentina!,
       desde: "2027-02-10",
       hasta: "2027-02-10",
       horaDesde: "",
@@ -219,7 +219,7 @@ describe("catálogo", () => {
     const corte = (await db.select().from(servicios).where(eq(servicios.slug, "corte")))[0]!;
     const d = await calcularDisponibilidad(db, {
       servicioId: corte.id,
-      barberoId: ids.iria!,
+      barberoId: ids.valentina!,
       desde: "2027-02-10",
       dias: 1,
       ahora: AHORA,
@@ -243,6 +243,6 @@ describe("clientes y números", () => {
     expect(r.citas).toBeGreaterThan(0);
     expect(r.atendidas + r.ausencias).toBeLessThanOrEqual(r.citas);
     expect(r.ingresosCent).toBeGreaterThan(0);
-    expect(r.porBarbero.map((b) => b.nombre)).toEqual(["Xoán", "Iria", "Brais"]);
+    expect(r.porBarbero.map((b) => b.nombre)).toEqual(["Mateo", "Valentina", "Joel"]);
   });
 });

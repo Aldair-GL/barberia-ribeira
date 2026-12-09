@@ -21,8 +21,8 @@ const reglas = { zonaHoraria: Z, intervaloMin: 15, antelacionMinMin: 60, diasVis
 // mañana y tarde con descanso de 14:00 a 16:00, de martes a sábado
 const partido = { inicio: "10:00", fin: "14:00" };
 const tarde = { inicio: "16:00", fin: "20:00" };
-const xoan: BarberoHorario = { id: 1, horario: { 2: [partido, tarde], 3: [partido, tarde], 6: [{ inicio: "09:30", fin: "14:00" }] } };
-const iria: BarberoHorario = { id: 2, horario: { 2: [partido], 3: [partido, tarde] } };
+const mateo: BarberoHorario = { id: 1, horario: { 2: [partido, tarde], 3: [partido, tarde], 6: [{ inicio: "09:30", fin: "14:00" }] } };
+const valentina: BarberoHorario = { id: 2, horario: { 2: [partido], 3: [partido, tarde] } };
 
 function entrada(cambios: Partial<EntradaDia> = {}): EntradaDia {
   return {
@@ -30,7 +30,7 @@ function entrada(cambios: Partial<EntradaDia> = {}): EntradaDia {
     duracionMin: 30,
     ahora: AHORA,
     reglas,
-    barberos: [xoan],
+    barberos: [mateo],
     excepciones: [],
     ocupadas: [],
     ...cambios,
@@ -92,12 +92,12 @@ describe("rejilla y horario", () => {
 describe("festivos, bloqueos y citas", () => {
   it("un festivo del local cierra el día entero", () => {
     const festivo = { barberoId: null, inicio: en(MARTES, "00:00"), fin: en("2027-02-03", "00:00") };
-    expect(horas(entrada({ barberos: [xoan, iria], excepciones: [festivo] }))).toEqual([]);
+    expect(horas(entrada({ barberos: [mateo, valentina], excepciones: [festivo] }))).toEqual([]);
   });
 
   it("un bloqueo de un barbero solo le afecta a él", () => {
     const bloqueo = { barberoId: 1, inicio: en(MARTES, "10:00"), fin: en(MARTES, "12:00") };
-    const huecos = huecosDelDia(entrada({ barberos: [xoan, iria], excepciones: [bloqueo] }));
+    const huecos = huecosDelDia(entrada({ barberos: [mateo, valentina], excepciones: [bloqueo] }));
     const diez = huecos.find((h) => h.hora === "10:00")!;
     expect(diez.barberos).toEqual([2]);
     const doce = huecos.find((h) => h.hora === "12:00")!;
@@ -167,9 +167,9 @@ describe("antelación y ventana de reserva", () => {
 
 describe("el primero libre", () => {
   it("junta a todos los barberos libres en cada hora", () => {
-    const huecos = huecosDelDia(entrada({ barberos: [xoan, iria] }));
+    const huecos = huecosDelDia(entrada({ barberos: [mateo, valentina] }));
     expect(huecos.find((h) => h.hora === "10:00")!.barberos).toEqual([1, 2]);
-    expect(huecos.find((h) => h.hora === "16:00")!.barberos).toEqual([1]); // Iria no trabaja el martes por la tarde
+    expect(huecos.find((h) => h.hora === "16:00")!.barberos).toEqual([1]); // Valentina no trabaja el martes por la tarde
     // sin horas repetidas y en orden
     const hs = huecos.map((h) => h.hora);
     expect(hs).toEqual([...new Set(hs)].sort());

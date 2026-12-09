@@ -25,7 +25,7 @@ function datos(cambios: Record<string, unknown> = {}) {
   n++;
   return {
     servicio: "corte",
-    barbero: "xoan",
+    barbero: "mateo",
     inicio: en("2027-02-02", "10:00"),
     nombre: `Cliente ${n}`,
     email: `cliente${n}@example.com`,
@@ -62,7 +62,7 @@ describe("crear una reserva", () => {
     const r = await crearReserva(db, datos(), AHORA);
     expect(r.codigo).toMatch(/^RB-[A-Z2-9]{5}$/);
     expect(r.estado).toBe("confirmada");
-    expect(r.barbero.nombre).toBe("Xoán");
+    expect(r.barbero.nombre).toBe("Mateo");
     expect(r.fin.toISOString()).toBe(en("2027-02-02", "10:30"));
 
     const [cita] = await db.select().from(reservas).where(eq(reservas.codigo, r.codigo));
@@ -93,7 +93,7 @@ describe("crear una reserva", () => {
 
   it("no crea recordatorio si la víspera a las 10:00 ya ha pasado", async () => {
     const mediodia = instanteLocal("2027-02-01", "12:00", Z);
-    const r = await crearReserva(db, datos({ inicio: en("2027-02-02", "17:00"), barbero: "brais" }), mediodia);
+    const r = await crearReserva(db, datos({ inicio: en("2027-02-02", "17:00"), barbero: "joel" }), mediodia);
     const [cita] = await db.select().from(reservas).where(eq(reservas.codigo, r.codigo));
     const recs = await db.select().from(recordatorios).where(eq(recordatorios.reservaId, cita!.id));
     expect(recs).toEqual([]);
@@ -102,7 +102,7 @@ describe("crear una reserva", () => {
 
 describe("lo que no se puede reservar", () => {
   it("una hora ya cogida", async () => {
-    expect(await fallo(crearReserva(db, datos(), AHORA))).toBe("ocupado"); // 10:00 del martes ya es de Xoán
+    expect(await fallo(crearReserva(db, datos(), AHORA))).toBe("ocupado"); // 10:00 del martes ya es de Mateo
   });
 
   it("una hora fuera del horario, en el descanso o que no cae en la rejilla", async () => {
@@ -119,7 +119,7 @@ describe("lo que no se puede reservar", () => {
   });
 
   it("con un barbero que no hace ese servicio", async () => {
-    expect(await fallo(crearReserva(db, datos({ servicio: "corte-infantil", barbero: "xoan" }), AHORA))).toBe("invalido");
+    expect(await fallo(crearReserva(db, datos({ servicio: "corte-infantil", barbero: "mateo" }), AHORA))).toBe("invalido");
   });
 
   it("datos incompletos o sin consentimiento", async () => {
@@ -143,7 +143,7 @@ describe("lo que no se puede reservar", () => {
 describe("concurrencia", () => {
   it("cinco personas a la vez a la misma hora con el mismo barbero: solo entra una", async () => {
     const intentos = Array.from({ length: 5 }, () =>
-      crearReserva(db, datos({ barbero: "iria", inicio: en("2027-02-09", "12:00") }), AHORA),
+      crearReserva(db, datos({ barbero: "valentina", inicio: en("2027-02-09", "12:00") }), AHORA),
     );
     const resultados = await Promise.allSettled(intentos);
     const bien = resultados.filter((r) => r.status === "fulfilled");
@@ -159,22 +159,22 @@ describe("concurrencia", () => {
   });
 
   it("con «el primero libre», cada uno se lleva un barbero distinto hasta que no quedan", async () => {
-    // martes por la mañana trabajan Xoán e Iria (Brais solo por la tarde)
+    // martes por la mañana trabajan Mateo e Valentina (Joel solo por la tarde)
     const intentos = Array.from({ length: 4 }, () =>
       crearReserva(db, datos({ barbero: null, inicio: en("2027-02-16", "11:00") }), AHORA),
     );
     const resultados = await Promise.allSettled(intentos);
     const bien = resultados.flatMap((r) => (r.status === "fulfilled" ? [r.value.barbero.nombre] : []));
-    expect(bien.sort()).toEqual(["Iria", "Xoán"]);
+    expect(bien.sort()).toEqual(["Mateo", "Valentina"]);
     expect(resultados.filter((r) => r.status === "rejected")).toHaveLength(2);
   });
 
   it("«el primero libre» reparte: va al que menos citas tiene ese día", async () => {
-    // Xoán con dos citas el miércoles 17 y Iria con ninguna
-    await crearReserva(db, datos({ barbero: "xoan", inicio: en("2027-02-17", "10:00") }), AHORA);
-    await crearReserva(db, datos({ barbero: "xoan", inicio: en("2027-02-17", "10:30") }), AHORA);
+    // Mateo con dos citas el miércoles 17 y Valentina con ninguna
+    await crearReserva(db, datos({ barbero: "mateo", inicio: en("2027-02-17", "10:00") }), AHORA);
+    await crearReserva(db, datos({ barbero: "mateo", inicio: en("2027-02-17", "10:30") }), AHORA);
     const r = await crearReserva(db, datos({ barbero: null, inicio: en("2027-02-17", "12:00") }), AHORA);
-    expect(r.barbero.nombre).toBe("Iria");
+    expect(r.barbero.nombre).toBe("Valentina");
   });
 });
 

@@ -124,12 +124,12 @@ export async function seedDb(db: Db, opciones: Opciones = {}): Promise<boolean> 
     );
     const festivos = new Set(FESTIVOS.map(([f]) => f));
 
-    // Iria tiene formación una tarde de la semana que viene
+    // Valentina tiene formación una tarde de la semana que viene
     let diaFormacion = sumarDias(hoy, 7);
     while (diaSemana(diaFormacion) !== 3 || festivos.has(diaFormacion)) diaFormacion = sumarDias(diaFormacion, 1);
-    const iria = equipo.find((b) => b.fila.slug === "iria") ?? equipo[0]!;
+    const valentina = equipo.find((b) => b.fila.slug === "valentina") ?? equipo[0]!;
     const bloqueo = {
-      barberoId: iria.fila.id,
+      barberoId: valentina.fila.id,
       tipo: "bloqueo" as const,
       inicio: instanteLocal(diaFormacion, "16:00", zona),
       fin: instanteLocal(diaFormacion, "20:30", zona),

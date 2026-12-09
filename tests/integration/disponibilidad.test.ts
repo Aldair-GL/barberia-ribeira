@@ -42,18 +42,18 @@ const consulta = (cambios: Partial<Parameters<typeof calcularDisponibilidad>[1]>
   });
 
 describe("disponibilidad leída de la base de datos", () => {
-  it("usa los horarios sembrados: Brais solo por la tarde", async () => {
-    const d = await consulta({ barberoId: ids.brais! });
+  it("usa los horarios sembrados: Joel solo por la tarde", async () => {
+    const d = await consulta({ barberoId: ids.joel! });
     const horas = d!.dias.get(MARTES)!.map((h) => h.hora);
     expect(horas[0]).toBe("16:00");
     expect(horas.at(-1)).toBe("20:00"); // corte de 30 min, cierra a las 20:30
   });
 
   it("solo cuenta a quien hace el servicio", async () => {
-    // el corte infantil no lo hace Xoán
+    // el corte infantil no lo hace Mateo
     const d = await consulta({ servicioId: ids["corte-infantil"]! });
-    expect(d!.barberos.map((b) => b.slug)).toEqual(["iria", "brais"]);
-    expect(await consulta({ servicioId: ids["corte-infantil"]!, barberoId: ids.xoan! })).toBeNull();
+    expect(d!.barberos.map((b) => b.slug)).toEqual(["valentina", "joel"]);
+    expect(await consulta({ servicioId: ids["corte-infantil"]!, barberoId: ids.mateo! })).toBeNull();
   });
 
   it("devuelve null con un servicio desactivado", async () => {
@@ -67,7 +67,7 @@ describe("disponibilidad leída de la base de datos", () => {
     await db.insert(reservas).values({
       codigo: "T-DISP-1",
       clienteId: cliente!.id,
-      barberoId: ids.xoan!,
+      barberoId: ids.mateo!,
       servicioId: ids.corte!,
       inicio: instanteLocal(MARTES, "10:00", Z),
       fin: instanteLocal(MARTES, "10:30", Z),
@@ -75,7 +75,7 @@ describe("disponibilidad leída de la base de datos", () => {
       precioCent: 1600,
     });
     await db.insert(excepciones).values({
-      barberoId: ids.iria!,
+      barberoId: ids.valentina!,
       tipo: "bloqueo",
       inicio: instanteLocal(MARTES, "10:00", Z),
       fin: instanteLocal(MARTES, "11:00", Z),
@@ -83,9 +83,9 @@ describe("disponibilidad leída de la base de datos", () => {
 
     const d = await consulta();
     const diez = d!.dias.get(MARTES)!.find((h) => h.hora === "10:00");
-    expect(diez).toBeUndefined(); // Xoán tiene cita, Iria bloqueo, Brais no trabaja por la mañana
+    expect(diez).toBeUndefined(); // Mateo tiene cita, Valentina bloqueo, Joel no trabaja por la mañana
     const once = d!.dias.get(MARTES)!.find((h) => h.hora === "11:00")!;
-    expect(once.barberos).toEqual([ids.xoan, ids.iria]);
+    expect(once.barberos).toEqual([ids.mateo, ids.valentina]);
 
     // el 25 de marzo de 2027 es festivo en el seed
     const festivo = await consulta({ desde: "2027-03-25" });
@@ -94,7 +94,7 @@ describe("disponibilidad leída de la base de datos", () => {
 
   it("al cambiar una cita, la propia cita no ocupa su hueco", async () => {
     const [propia] = await db.select().from(reservas).where(eq(reservas.codigo, "T-DISP-1"));
-    const d = await consulta({ barberoId: ids.xoan!, excluirReservaId: propia!.id });
+    const d = await consulta({ barberoId: ids.mateo!, excluirReservaId: propia!.id });
     expect(d!.dias.get(MARTES)!.map((h) => h.hora)).toContain("10:00");
   });
 
@@ -103,7 +103,7 @@ describe("disponibilidad leída de la base de datos", () => {
       .update(reservas)
       .set({ estado: "cancelada", canceladaEn: new Date() })
       .where(and(eq(reservas.codigo, "T-DISP-1")));
-    const d = await consulta({ barberoId: ids.xoan! });
+    const d = await consulta({ barberoId: ids.mateo! });
     expect(d!.dias.get(MARTES)!.map((h) => h.hora)).toContain("10:00");
   });
 

@@ -49,7 +49,7 @@ describe("site.config.ts", () => {
   // si alguien cambia los colores al adaptar la web, que no rompa la accesibilidad
   it("los colores de texto tienen contraste AA sobre el papel", () => {
     const c = siteConfig.tema.colores;
-    for (const fondo of [c.papel, c.papelHondo]) {
+    for (const fondo of [c.papel, c.papelHondo, c.superficie]) {
       expect(contraste(c.tinta, fondo)).toBeGreaterThanOrEqual(4.5);
       expect(contraste(c.tintaSuave, fondo)).toBeGreaterThanOrEqual(4.5);
       expect(contraste(c.acento, fondo)).toBeGreaterThanOrEqual(4.5);

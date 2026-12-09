@@ -1,8 +1,16 @@
 .pie {
+  position: relative;
   margin-top: var(--esp-8);
-  border-top: 1px solid var(--filete);
   background: var(--papel-hondo);
   font-size: var(--texto-s);
+}
+
+/* un hilo de atardecer separa la web del pie */
+.pie::before {
+  content: "";
+  display: block;
+  height: 2px;
+  background: var(--atardecer);
 }
 
 .interior {
@@ -14,8 +22,12 @@
 }
 
 .nombre {
-  font-family: var(--fuente-titulares-pila);
-  font-size: var(--texto-l);
+  font-size: 2.75rem;
+  line-height: 1.1;
+}
+
+.lema {
+  color: var(--tinta-suave);
 }
 
 .columna {
@@ -30,6 +42,7 @@
 .columna a {
   display: inline-block;
   padding-block: var(--esp-1);
+  text-decoration-color: var(--filete-fuerte);
 }
 
 .demo {

@@ -1,12 +1,14 @@
 .tarjeta {
   max-width: 26rem;
   padding: var(--esp-5);
-  border: 1px solid var(--filete);
-  border-radius: 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radio-grande);
   background:
-    repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--papel-hondo) 50%, transparent) 6px 7px),
-    color-mix(in srgb, var(--papel) 60%, white);
-  box-shadow: 0 2px 0 var(--filete);
+    repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--papel-hondo) 60%, transparent) 6px 7px)
+      padding-box,
+    linear-gradient(var(--superficie), var(--superficie)) padding-box,
+    var(--atardecer) border-box;
+  box-shadow: 0 1rem 2.5rem -1.25rem color-mix(in srgb, var(--acento) 50%, transparent);
 }
 
 .titulo {

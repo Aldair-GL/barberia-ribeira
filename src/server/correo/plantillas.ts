@@ -103,14 +103,14 @@ export function componerCorreo(d: DatosCorreo): Correo {
     )
     .join("");
   const boton = d.enlace
-    ? `<p style="margin:24px 0 8px"><a href="${esc(d.enlace)}" style="display:inline-block;padding:12px 20px;background:${c.acento};color:${c.sobreAcento};text-decoration:none;font-weight:600;border-radius:2px">Cambiar o cancelar la cita</a></p>
+    ? `<p style="margin:24px 0 8px"><a href="${esc(d.enlace)}" style="display:inline-block;padding:12px 20px;background:${c.acento};color:${c.sobreAcento};text-decoration:none;font-weight:600;border-radius:999px">Cambiar o cancelar la cita</a></p>
 <p style="margin:0;color:${c.tintaSuave};font-size:13px">Hasta ${plazo} h antes. Ese enlace es solo tuyo; no lo reenvíes.</p>`
     : "";
 
   const html = `<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(t.asunto)}</title></head>
-<body style="margin:0;padding:24px 12px;background:${c.papel};color:${c.tinta};font-family:Georgia,'Times New Roman',serif">
-<div style="max-width:520px;margin:0 auto;background:#fffdf9;padding:28px 24px;border-top:4px solid ${c.acento}">
+<body style="margin:0;padding:24px 12px;background:${c.papel};color:${c.tinta};font-family:Arial,Helvetica,sans-serif">
+<div style="max-width:520px;margin:0 auto;background:${c.superficie};color:${c.tinta};padding:28px 24px;border-top:4px solid ${c.acento};border-radius:12px">
 <p style="margin:0 0 4px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:${c.secundario};font-family:Arial,sans-serif">${esc(negocio.nombre)}</p>
 <h1 style="margin:0 0 20px;font-size:26px;font-weight:normal">${esc(t.asunto.split(" · ")[0]!)}</h1>
 <div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5">

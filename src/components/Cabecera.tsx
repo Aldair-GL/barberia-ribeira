@@ -8,7 +8,7 @@ export function Cabecera() {
     <header className={styles.cabecera}>
       <div className={styles.interior}>
         <Link href="/" className={styles.marca} aria-label={`${negocio.nombre}, inicio`}>
-          <span className={styles.nombre}>{negocio.nombreCorto}</span>
+          <span className={`${styles.nombre} neon`}>{negocio.nombreCorto}</span>
           <span className={styles.apellido}>
             Barbería · {direccion.ciudad}
           </span>

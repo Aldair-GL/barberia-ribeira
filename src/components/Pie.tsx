@@ -9,8 +9,10 @@ export function Pie() {
     <footer className={styles.pie}>
       <div className={styles.interior}>
         <div>
-          <p className={styles.nombre}>{negocio.nombre}</p>
-          <p>{negocio.lema}</p>
+          <p className={`${styles.nombre} neon`}>{negocio.nombreCorto}</p>
+          <p className={styles.lema}>
+            {negocio.nombre} · {negocio.lema}
+          </p>
         </div>
         <address className={styles.columna}>
           <a href={enlaceMapa} rel="noopener noreferrer" target="_blank">

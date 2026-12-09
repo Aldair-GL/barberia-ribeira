@@ -8,8 +8,8 @@
   gap: var(--esp-2);
   padding: var(--esp-2) var(--esp-3) calc(var(--esp-2) + env(safe-area-inset-bottom));
   border-top: 1px solid var(--filete);
-  background: color-mix(in srgb, var(--papel) 94%, transparent);
-  backdrop-filter: blur(6px);
+  background: color-mix(in srgb, var(--papel) 82%, transparent);
+  backdrop-filter: blur(12px) saturate(1.2);
 }
 
 .accion {

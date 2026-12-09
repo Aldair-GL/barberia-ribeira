@@ -1,12 +1,13 @@
-/* Tique de papel: dientes de sierra arriba y abajo hechos con una máscara,
-   sin imágenes. El fondo es un poco más claro que el papel de la página. */
+/* Tique: dientes de sierra arriba y abajo hechos con una máscara, sin imágenes.
+   Un hilo de atardecer arriba lo une con el resto de la web. */
 .resguardo {
   --diente: 8px;
   position: relative;
   max-width: 28rem;
   padding: calc(var(--esp-5) + var(--diente)) var(--esp-5);
-  background: color-mix(in srgb, var(--papel) 40%, white);
-  box-shadow: 0 1px 0 var(--filete);
+  background:
+    linear-gradient(90deg, var(--sol), var(--acento), var(--violeta)) 0 var(--diente) / 100% 3px no-repeat,
+    var(--superficie);
   -webkit-mask:
     radial-gradient(circle at 50% 0, transparent calc(var(--diente) - 0.5px), #000 var(--diente)) top / calc(var(--diente) * 2)
       51% repeat-x,
@@ -35,6 +36,11 @@
 
 .codigo {
   margin-top: var(--esp-2);
+  background: var(--atardecer);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: var(--acento);
+  -webkit-text-fill-color: transparent;
   font-family: var(--fuente-titulares-pila);
   font-size: clamp(2.25rem, 10vw, 3rem);
   letter-spacing: 0.04em;

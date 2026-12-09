@@ -1,27 +1,39 @@
-/* Tokens de la guía «Papel y navaja». Los colores llegan desde site.config.ts
-   como variables en el <html>; aquí van los valores por defecto y el resto de la escala. */
+/* Guía «Neón y navaja»: noche, rótulos de neón y un atardecer de costa como hilo conductor.
+   Los colores llegan desde site.config.ts como variables en el <html>; aquí van los valores
+   por defecto y el resto de la escala. */
 
 :root {
-  --papel: #f4ede1;
-  --papel-hondo: #eae0cf;
-  --tinta: #2a2119;
-  --tinta-suave: #5c4f43;
-  --acento: #a2472a;
-  --acento-hondo: #843a22;
-  --secundario: #1f4d3a;
-  --sobre-acento: #fbf7f0;
-  --filete: color-mix(in srgb, var(--tinta) 20%, transparent);
+  color-scheme: dark;
+  --papel: #0d0a14;
+  --papel-hondo: #16111f;
+  --superficie: #1d1628;
+  --tinta: #f6efe7;
+  --tinta-suave: #b8adc4;
+  --acento: #ff4f9a;
+  --acento-hondo: #ff7db5;
+  --secundario: #33e1d0;
+  --sobre-acento: #14070f;
+  --filete: color-mix(in srgb, var(--tinta) 14%, transparent);
+  --filete-fuerte: color-mix(in srgb, var(--tinta) 28%, transparent);
 
-  --fuente-titulares-pila: var(--fuente-titulares), "Georgia", serif;
+  /* el atardecer: naranja de farola, rosa de rótulo y violeta de última hora */
+  --sol: #ff9a3d;
+  --violeta: #8b5cf6;
+  --atardecer: linear-gradient(100deg, var(--sol), var(--acento) 48%, var(--violeta));
+  --brillo: 0 0 0.5rem color-mix(in srgb, var(--acento) 55%, transparent),
+    0 0 2rem color-mix(in srgb, var(--acento) 30%, transparent);
+
+  --fuente-titulares-pila: var(--fuente-titulares), "Impact", "Arial Narrow", sans-serif;
   --fuente-cuerpo-pila: var(--fuente-cuerpo), system-ui, sans-serif;
+  --fuente-rotulo-pila: var(--fuente-rotulo), "Brush Script MT", cursive;
 
   /* escala de texto fluida: móvil primero, crece hasta escritorio */
   --texto-xs: 0.8125rem;
   --texto-s: 0.9375rem;
   --texto-m: 1.0625rem;
   --texto-l: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
-  --texto-xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
-  --texto-xxl: clamp(2.5rem, 1.8rem + 3.6vw, 4.75rem);
+  --texto-xl: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+  --texto-xxl: clamp(3.25rem, 2rem + 6.5vw, 7.5rem);
 
   --esp-1: 0.25rem;
   --esp-2: 0.5rem;
@@ -34,7 +46,8 @@
 
   --ancho-texto: 38rem;
   --ancho-pagina: 72rem;
-  --radio: 2px;
+  --radio: 10px;
+  --radio-grande: 18px;
   --toque: 2.75rem; /* tamaño mínimo de cualquier cosa que se pulse */
   --transicion: 160ms ease-out;
 }
@@ -60,14 +73,21 @@ html {
   }
 }
 
-/* al saltar a una sección, que no quede pegada al borde */
-:target {
-  scroll-margin-top: var(--esp-5);
+/* al saltar a una sección, que no quede debajo de la cabecera fija */
+:target,
+section[id] {
+  scroll-margin-top: 5.5rem;
 }
 
 body {
   min-height: 100dvh;
-  background: var(--papel);
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, color-mix(in srgb, var(--violeta) 22%, transparent), transparent 70%),
+    radial-gradient(40rem 24rem at -10% 0%, color-mix(in srgb, var(--acento) 14%, transparent), transparent 70%),
+    var(--papel);
+  background-repeat: no-repeat;
+  /* el cielo de la portada sale a todo el ancho y no debe crear scroll lateral */
+  overflow-x: clip;
   color: var(--tinta);
   font-family: var(--fuente-cuerpo-pila);
   font-size: var(--texto-m);
@@ -80,8 +100,9 @@ h2,
 h3 {
   font-family: var(--fuente-titulares-pila);
   font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
   text-wrap: balance;
 }
 
@@ -122,12 +143,12 @@ a {
 }
 
 a:hover {
-  color: var(--acento);
+  color: var(--acento-hondo);
 }
 
-/* foco siempre visible al navegar con teclado */
+/* foco siempre visible al navegar con teclado: turquesa, que no se confunde con el rosa */
 :focus-visible {
-  outline: 2px solid var(--acento);
+  outline: 2px solid var(--secundario);
   outline-offset: 3px;
   border-radius: var(--radio);
 }
@@ -143,38 +164,66 @@ a:hover {
   display: inline-flex;
   align-items: center;
   gap: var(--esp-2);
+  justify-content: center;
   min-height: var(--toque);
   padding: var(--esp-2) var(--esp-5);
   border: 1px solid transparent;
-  border-radius: var(--radio);
-  font-weight: 600;
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   text-decoration: none;
   cursor: pointer;
   transition:
     background-color var(--transicion),
     color var(--transicion),
-    border-color var(--transicion);
+    border-color var(--transicion),
+    box-shadow var(--transicion);
 }
 
 .boton {
   background: var(--acento);
   color: var(--sobre-acento);
+  box-shadow: 0 0 1.25rem color-mix(in srgb, var(--acento) 35%, transparent);
 }
 
 .boton:hover {
   background: var(--acento-hondo);
   color: var(--sobre-acento);
+  box-shadow: var(--brillo);
 }
 
 .boton-secundario {
-  border-color: var(--tinta);
-  background: transparent;
+  border-color: var(--filete-fuerte);
+  background: color-mix(in srgb, var(--superficie) 60%, transparent);
   color: var(--tinta);
 }
 
 .boton-secundario:hover {
-  background: var(--tinta);
-  color: var(--papel);
+  border-color: var(--secundario);
+  color: var(--tinta);
+  box-shadow: 0 0 1rem color-mix(in srgb, var(--secundario) 30%, transparent);
+}
+
+/* texto con el degradado del atardecer (solo titulares grandes: el contraste se mide con el rosa) */
+.atardecer {
+  background: var(--atardecer);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: var(--acento);
+  -webkit-text-fill-color: transparent;
+}
+
+/* rótulo de neón: letra de cartel con un halo rosa */
+.neon {
+  font-family: var(--fuente-rotulo-pila);
+  font-weight: 400;
+  text-transform: none;
+  color: #ffd6e8;
+  text-shadow:
+    0 0 0.15em #fff,
+    0 0 0.4em var(--acento),
+    0 0 1em var(--acento),
+    0 0 2em color-mix(in srgb, var(--acento) 60%, transparent);
 }
 
 .boton:disabled,
@@ -196,6 +245,7 @@ a:hover {
   top: -10rem;
   z-index: 100;
   padding: var(--esp-2) var(--esp-4);
+  border-radius: var(--radio);
   background: var(--tinta);
   color: var(--papel);
 }
@@ -208,7 +258,7 @@ a:hover {
 .aviso-demo {
   padding: var(--esp-2) var(--esp-4);
   border-bottom: 1px solid var(--filete);
-  background: var(--papel-hondo);
+  background: var(--papel);
   color: var(--tinta-suave);
   font-size: var(--texto-xs);
   text-align: center;

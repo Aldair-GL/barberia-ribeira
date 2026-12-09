@@ -18,7 +18,7 @@ const AHORA = instanteLocal("2027-02-01", "09:00", Z);
 const en = (fecha: string, hora: string) => instanteLocal(fecha, hora, Z);
 
 let n = 0;
-function reservar(fecha: string, hora: string, barbero = "iria") {
+function reservar(fecha: string, hora: string, barbero = "valentina") {
   n++;
   return crearReserva(
     db,
@@ -64,7 +64,7 @@ describe("abrir el enlace", () => {
     const r = await reservar("2027-02-02", "10:00");
     const antes = await filaDe(r.codigo);
     const cita = await citaPorToken(db, r.token, AHORA);
-    expect(cita).toMatchObject({ codigo: r.codigo, estado: "confirmada", barbero: "Iria", gestionable: true });
+    expect(cita).toMatchObject({ codigo: r.codigo, estado: "confirmada", barbero: "Valentina", gestionable: true });
     expect(cita!.limite).toBe(en("2027-02-02", "08:00").toISOString());
     expect(await filaDe(r.codigo)).toEqual(antes);
   });
@@ -100,7 +100,7 @@ describe("cancelar", () => {
     expect(rec!.estado).toBe("anulado");
 
     // otra persona puede coger esa hora
-    expect((await reservar("2027-02-03", "10:00")).barbero.nombre).toBe("Iria");
+    expect((await reservar("2027-02-03", "10:00")).barbero.nombre).toBe("Valentina");
   });
 
   it("cancelar dos veces no da error, y una cita cancelada ya no se cambia", async () => {

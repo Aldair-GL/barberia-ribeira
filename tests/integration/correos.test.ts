@@ -36,7 +36,7 @@ function reservar(fecha: string, hora: string) {
     db,
     {
       servicio: "corte",
-      barbero: "xoan",
+      barbero: "mateo",
       inicio: en(fecha, hora).toISOString(),
       nombre: `Cliente ${n}`,
       email: `correo${n}@example.com`,

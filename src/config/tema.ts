@@ -5,6 +5,7 @@ export function variablesDeColor(colores: SiteConfig["tema"]["colores"]): Record
   return {
     "--papel": colores.papel,
     "--papel-hondo": colores.papelHondo,
+    "--superficie": colores.superficie,
     "--tinta": colores.tinta,
     "--tinta-suave": colores.tintaSuave,
     "--acento": colores.acento,

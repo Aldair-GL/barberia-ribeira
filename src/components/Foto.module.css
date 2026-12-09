@@ -2,22 +2,28 @@
   position: relative;
   overflow: hidden;
   border: 1px solid var(--filete);
+  border-radius: var(--radio-grande);
   background: var(--papel-hondo);
 }
 
-/* filete interior, como el paspartú de una lámina enmarcada */
+/* un velo de atardecer: rosa abajo, violeta arriba; hace de la misma serie fotos de origen distinto */
 .marco::after {
   content: "";
   position: absolute;
-  inset: 6px;
-  border: 1px solid color-mix(in srgb, var(--papel) 70%, transparent);
+  inset: 0;
+  background: linear-gradient(
+    20deg,
+    color-mix(in srgb, var(--acento) 38%, transparent),
+    transparent 45%,
+    color-mix(in srgb, var(--violeta) 30%, transparent)
+  );
+  mix-blend-mode: soft-light;
   pointer-events: none;
 }
 
 .marco img {
   object-fit: cover;
-  /* un punto cálido para que fotos de origen distinto parezcan de la misma serie */
-  filter: sepia(0.12) saturate(0.92) contrast(1.02);
+  filter: contrast(1.08) saturate(1.05) brightness(0.92);
 }
 
 .retrato {
@@ -35,13 +41,13 @@
 .lamina {
   display: grid;
   place-items: center;
-  background-color: var(--papel-hondo);
+  background-color: var(--superficie);
   background-image: repeating-linear-gradient(
     -45deg,
     transparent 0 7px,
-    color-mix(in srgb, var(--tinta) 7%, transparent) 7px 8px
+    color-mix(in srgb, var(--tinta) 6%, transparent) 7px 8px
   );
-  color: color-mix(in srgb, var(--acento) 70%, var(--papel-hondo));
+  color: var(--acento);
   font-family: var(--fuente-titulares-pila);
   font-size: clamp(2.5rem, 12cqi, 6rem);
   container-type: inline-size;

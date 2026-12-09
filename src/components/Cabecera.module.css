@@ -1,5 +1,11 @@
+/* fija arriba, con la noche translúcida detrás */
 .cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 40;
   border-bottom: 1px solid var(--filete);
+  background: color-mix(in srgb, var(--papel) 78%, transparent);
+  backdrop-filter: blur(12px) saturate(1.2);
 }
 
 .interior {
@@ -8,31 +14,32 @@
   gap: var(--esp-5);
   max-width: var(--ancho-pagina);
   margin-inline: auto;
-  padding: var(--esp-3) var(--esp-4);
+  padding: var(--esp-2) var(--esp-4);
 }
 
 .marca {
   display: grid;
+  margin-right: auto;
   line-height: 1;
   text-decoration: none;
-  margin-right: auto;
 }
 
 .marca:hover {
   color: inherit;
 }
 
+/* el nombre es un rótulo de neón */
 .nombre {
-  font-family: var(--fuente-titulares-pila);
-  font-size: 1.75rem;
+  font-size: 2.25rem;
+  line-height: 1.1;
 }
 
 .apellido {
-  margin-top: 0.2rem;
-  color: var(--acento);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  margin-top: 0.1rem;
+  color: var(--secundario);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
 }
 
@@ -40,14 +47,16 @@
   display: none;
   gap: var(--esp-5);
   font-size: var(--texto-s);
+  font-weight: 600;
 }
 
 .nav a {
   text-decoration: none;
+  transition: color var(--transicion);
 }
 
 .nav a:hover {
-  text-decoration: underline;
+  color: var(--acento);
 }
 
 /* en el móvil reservar está en la barra de abajo */

@@ -1,20 +1,85 @@
-/* ---------- portada ---------- */
+/* ---------- portada: postal de neón al atardecer ---------- */
 
 .portada {
+  position: relative;
   display: grid;
-  gap: var(--esp-6);
+  gap: var(--esp-7);
   max-width: var(--ancho-pagina);
   margin-inline: auto;
-  padding: var(--esp-6) var(--esp-4) 0;
+  padding: var(--esp-6) var(--esp-4) var(--esp-7);
+  isolation: isolate;
+}
+
+/* el cielo ocupa todo el ancho aunque la portada esté centrada */
+.cielo {
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    transparent 38%,
+    color-mix(in srgb, var(--violeta) 40%, transparent) 62%,
+    color-mix(in srgb, var(--acento) 55%, transparent) 84%,
+    color-mix(in srgb, var(--sol) 70%, transparent) 100%
+  );
+  mask-image: linear-gradient(180deg, #000 85%, transparent);
+}
+
+/* el sol que se pone, cortado por franjas como en un cartel de carretera */
+.sol {
+  position: absolute;
+  left: 50%;
+  bottom: -9rem;
+  width: min(34rem, 90vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffd27a, var(--sol) 45%, var(--acento));
+  translate: -50% 0;
+  mask-image: repeating-linear-gradient(180deg, #000 0 1.6rem, transparent 1.6rem 2.1rem);
+  opacity: 0.55;
+}
+
+.palmeraIzq,
+.palmeraDer {
+  position: absolute;
+  bottom: -1rem;
+  width: auto;
+  color: var(--papel);
+}
+
+.palmeraIzq {
+  left: -2.5rem;
+  height: min(26rem, 70%);
+  transform: rotate(-6deg);
+}
+
+.palmeraDer {
+  right: -3rem;
+  height: min(20rem, 55%);
+  transform: scaleX(-1) rotate(-4deg);
 }
 
 .antetitulo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
   margin-bottom: var(--esp-4);
-  color: var(--acento);
+  padding: var(--esp-1) var(--esp-3);
+  border: 1px solid var(--filete-fuerte);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--papel) 70%, transparent);
+  color: var(--secundario);
   font-size: var(--texto-xs);
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+
+.portadaTexto h1 {
+  font-size: var(--texto-xxl);
+  line-height: 0.88;
 }
 
 .entradilla {
@@ -22,7 +87,7 @@
   margin-top: var(--esp-5);
   color: var(--tinta-suave);
   font-size: var(--texto-l);
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .acciones {
@@ -33,19 +98,24 @@
 }
 
 .datos {
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  justify-content: start;
-  gap: var(--esp-5);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
   margin-top: var(--esp-6);
-  padding-top: var(--esp-4);
-  border-top: 1px solid var(--filete);
+}
+
+.datos div {
+  padding: var(--esp-2) var(--esp-4);
+  border: 1px solid var(--filete);
+  border-radius: var(--radio);
+  background: color-mix(in srgb, var(--superficie) 75%, transparent);
+  backdrop-filter: blur(6px);
 }
 
 .datos dt {
   color: var(--tinta-suave);
   font-size: var(--texto-xs);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -53,38 +123,138 @@
   margin: 0;
   font-family: var(--fuente-titulares-pila);
   font-size: var(--texto-l);
+  text-transform: uppercase;
+}
+
+/* la foto como una postal ladeada, con el borde del atardecer */
+.postal {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 26rem);
+  padding: 0.55rem 0.55rem 3.4rem;
+  border-radius: var(--radio-grande);
+  background: var(--atardecer);
+  box-shadow: 0 1.5rem 3rem -1rem color-mix(in srgb, var(--acento) 45%, transparent);
+  rotate: 2.5deg;
 }
 
 .portadaFoto {
-  max-height: 70vh;
+  border-radius: calc(var(--radio-grande) - 0.4rem);
+}
+
+.postal figcaption {
+  position: absolute;
+  inset: auto 1rem 0.5rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--esp-3);
+}
+
+.postal figcaption .neon {
+  color: #fff;
+  font-size: 2.1rem;
+  line-height: 1;
+  text-shadow:
+    0 0 0.3em color-mix(in srgb, #fff 80%, transparent),
+    0 0 0.8em var(--violeta);
+}
+
+.postalLugar {
+  color: var(--sobre-acento);
+  font-family: var(--fuente-titulares-pila);
+  font-size: var(--texto-s);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 @media (min-width: 56rem) {
   .portada {
     grid-template-columns: 7fr 5fr;
-    align-items: end;
-    padding-top: var(--esp-8);
+    align-items: center;
+    min-height: min(46rem, 88vh);
+    padding-top: var(--esp-7);
+  }
+
+  .palmeraIzq {
+    left: -1rem;
+  }
+
+  /* en escritorio el sol se pone detrás de la postal, no detrás del texto */
+  .sol {
+    left: 74%;
+    bottom: -12rem;
+  }
+}
+
+/* ---------- cinta de servicios ---------- */
+
+.cinta {
+  overflow: hidden;
+  border-block: 1px solid var(--filete);
+  background: var(--papel-hondo);
+  white-space: nowrap;
+}
+
+.cintaPista {
+  display: inline-flex;
+  padding-block: var(--esp-3);
+  font-family: var(--fuente-titulares-pila);
+  font-size: var(--texto-l);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  animation: cinta 38s linear infinite;
+}
+
+.cintaPista > span {
+  padding-right: var(--esp-3);
+}
+
+.estrella {
+  color: var(--acento);
+}
+
+@keyframes cinta {
+  to {
+    transform: translateX(-50%);
   }
 }
 
 /* ---------- carta de servicios ---------- */
 
 .carta {
-  max-width: 46rem;
+  display: grid;
+  gap: var(--esp-3);
   padding: 0;
   list-style: none;
 }
 
 .carta li {
-  padding: var(--esp-4) 0;
-  border-bottom: 1px solid var(--filete);
+  position: relative;
+  display: grid;
+  gap: var(--esp-2);
+  padding: var(--esp-5);
+  border: 1px solid var(--filete);
+  border-radius: var(--radio-grande);
+  background: var(--superficie);
+  transition:
+    border-color var(--transicion),
+    box-shadow var(--transicion),
+    translate var(--transicion);
+}
+
+.carta li:hover,
+.carta li:focus-within {
+  border-color: color-mix(in srgb, var(--acento) 70%, transparent);
+  box-shadow: 0 0 2rem -0.5rem color-mix(in srgb, var(--acento) 45%, transparent);
+  translate: 0 -2px;
 }
 
 .cartaLinea {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
+  display: flex;
   align-items: baseline;
-  gap: var(--esp-2);
+  justify-content: space-between;
+  gap: var(--esp-3);
 }
 
 .cartaNombre {
@@ -95,34 +265,59 @@
   text-decoration: none;
 }
 
-.cartaNombre a:hover {
-  text-decoration: underline;
+/* toda la tarjeta lleva a reservar ese servicio */
+.cartaNombre a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
 }
 
-/* puntos guía entre el nombre y el precio, como en una carta */
-.guia {
-  min-width: var(--esp-4);
-  border-bottom: 2px dotted var(--filete);
-  transform: translateY(-0.3em);
+.cartaNombre a:hover {
+  color: inherit;
 }
 
 .cartaPrecio {
+  color: var(--acento);
   font-family: var(--fuente-titulares-pila);
-  font-size: var(--texto-l);
+  font-size: var(--texto-xl);
+  line-height: 1;
 }
 
 .cartaDetalle {
-  max-width: var(--ancho-texto);
-  margin-top: var(--esp-1);
   color: var(--tinta-suave);
   font-size: var(--texto-s);
+}
+
+.cartaDuracion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--esp-2);
+  color: var(--secundario);
+  font-size: var(--texto-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 40rem) {
+  .carta {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .carta {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 /* ---------- equipo ---------- */
 
 .equipo {
   display: grid;
-  gap: var(--esp-7) var(--esp-5);
+  gap: var(--esp-6) var(--esp-5);
   padding: 0;
   list-style: none;
 }
@@ -146,10 +341,10 @@
 
 .rol {
   margin-top: var(--esp-1);
-  color: var(--acento);
+  color: var(--secundario);
   font-size: var(--texto-xs);
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
@@ -164,7 +359,8 @@
   gap: var(--esp-2);
   min-height: var(--toque);
   margin-top: var(--esp-2);
-  font-weight: 600;
+  color: var(--acento);
+  font-weight: 700;
 }
 
 @media (min-width: 36rem) {
@@ -229,22 +425,31 @@
   display: inline-block;
   margin-bottom: var(--esp-5);
   padding: var(--esp-1) var(--esp-3);
-  border: 1px dashed var(--tinta-suave);
+  border: 1px dashed var(--filete-fuerte);
+  border-radius: 999px;
   color: var(--tinta-suave);
   font-size: var(--texto-xs);
 }
 
 .resenas {
   display: grid;
-  gap: var(--esp-6);
+  gap: var(--esp-3);
   padding: 0;
   list-style: none;
 }
 
+.resenas figure {
+  height: 100%;
+  padding: var(--esp-5);
+  border: 1px solid var(--filete);
+  border-radius: var(--radio-grande);
+  background: var(--superficie);
+}
+
 .resenas blockquote p {
-  font-family: var(--fuente-titulares-pila);
   font-size: var(--texto-l);
-  line-height: 1.3;
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 .resenas blockquote p::before {
@@ -263,12 +468,12 @@
 
 .estrellas {
   margin-bottom: var(--esp-2);
-  color: var(--acento);
+  color: var(--sol);
   letter-spacing: 0.15em;
 }
 
 .estrellasVacias {
-  color: var(--filete);
+  color: var(--filete-fuerte);
 }
 
 @media (min-width: 56rem) {
@@ -284,17 +489,27 @@
   gap: var(--esp-6);
 }
 
+.horario {
+  padding: var(--esp-2) var(--esp-5);
+  border: 1px solid var(--filete);
+  border-radius: var(--radio-grande);
+  background: var(--superficie);
+}
+
 .horario div {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--esp-1) var(--esp-4);
   padding: var(--esp-3) 0;
-  border-bottom: 1px solid var(--filete);
+}
+
+.horario div + div {
+  border-top: 1px solid var(--filete);
 }
 
 .horario dt {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .horario dd {
@@ -331,30 +546,77 @@
   }
 }
 
-/* ---------- cierre ---------- */
+/* ---------- cierre: el atardecer entero ---------- */
 
 .cierre {
+  position: relative;
   display: grid;
   justify-items: start;
   gap: var(--esp-4);
   max-width: var(--ancho-pagina);
   margin: var(--esp-8) auto 0;
   padding: var(--esp-7) var(--esp-5);
-  background: var(--secundario);
+  overflow: hidden;
+  border-radius: var(--radio-grande);
+  background: var(--atardecer);
   color: var(--sobre-acento);
+  isolation: isolate;
+}
+
+.cierre h2 {
+  max-width: 14ch;
 }
 
 .cierre p {
-  max-width: var(--ancho-texto);
-  opacity: 0.9;
+  max-width: 30rem;
+  font-weight: 600;
+}
+
+.cierrePalmera {
+  position: absolute;
+  right: -1.5rem;
+  bottom: -2rem;
+  z-index: -1;
+  height: 115%;
+  width: auto;
+  color: color-mix(in srgb, var(--papel) 85%, transparent);
+}
+
+.botonNoche {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: var(--toque);
+  padding: var(--esp-2) var(--esp-5);
+  border-radius: 999px;
+  background: var(--papel);
+  color: var(--tinta);
+  font-weight: 700;
+  text-decoration: none;
+  transition: box-shadow var(--transicion);
+}
+
+.botonNoche:hover {
+  color: var(--tinta);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--papel) 35%, transparent);
 }
 
 .cierre :focus-visible {
-  outline-color: var(--sobre-acento);
+  outline-color: var(--papel);
 }
 
 @media (min-width: 56rem) {
   .cierre {
     padding: var(--esp-8);
+  }
+
+  .cierrePalmera {
+    right: 4rem;
+  }
+}
+
+@media (max-width: 71.99rem) {
+  .cierre {
+    margin-inline: var(--esp-4);
   }
 }

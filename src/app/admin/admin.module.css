@@ -156,7 +156,7 @@
 .cifra {
   padding: var(--esp-3) var(--esp-4);
   border-top: 3px solid var(--secundario);
-  background: color-mix(in srgb, var(--papel) 50%, white);
+  background: var(--superficie);
 }
 
 .cifra dt {
@@ -209,7 +209,7 @@
   padding: var(--esp-3);
   border: 1px solid var(--filete);
   border-left: 4px solid var(--secundario);
-  background: color-mix(in srgb, var(--papel) 50%, white);
+  background: var(--superficie);
 }
 
 .cita[data-estado="pendiente"] {
@@ -471,7 +471,7 @@
   padding: var(--esp-2) var(--esp-3);
   border: 1px solid var(--tinta-suave);
   border-radius: var(--radio);
-  background: color-mix(in srgb, var(--papel) 30%, white);
+  background: var(--superficie);
   font: inherit;
   font-size: 1rem;
 }
@@ -536,7 +536,7 @@
 .tarjeta {
   padding: var(--esp-4);
   border: 1px solid var(--filete);
-  background: color-mix(in srgb, var(--papel) 50%, white);
+  background: var(--superficie);
 }
 
 .tarjeta[data-inactivo] {
@@ -579,7 +579,7 @@
   padding: 0 var(--esp-2);
   border: 1px solid var(--tinta-suave);
   border-radius: var(--radio);
-  background: color-mix(in srgb, var(--papel) 30%, white);
+  background: var(--superficie);
   font: inherit;
 }
 
@@ -589,6 +589,6 @@
   padding: 0 var(--esp-3);
   border: 1px solid var(--tinta-suave);
   border-radius: var(--radio);
-  background: color-mix(in srgb, var(--papel) 30%, white);
+  background: var(--superficie);
   font: inherit;
 }

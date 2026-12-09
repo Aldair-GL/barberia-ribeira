@@ -15,7 +15,7 @@ const consultaSchema = z.object({
   dias: z.coerce.number().int().min(1).max(31).default(14),
 });
 
-// GET /api/disponibilidad?servicio=corte&barbero=iria&desde=2027-02-01&dias=14
+// GET /api/disponibilidad?servicio=corte&barbero=valentina&desde=2027-02-01&dias=14
 export async function GET(req: Request) {
   try {
     const params = Object.fromEntries(new URL(req.url).searchParams);

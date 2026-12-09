@@ -7,7 +7,7 @@ const evento = {
   fin: new Date("2027-02-02T16:45:00Z"),
   titulo: "Corte y barba · Barbería Ribeira",
   lugar: "Rúa do Exemplo, 12, 15001 A Coruña",
-  descripcion: "Cita RB-7K3QM con Xoán.\nPara cambiarla; usa tu enlace",
+  descripcion: "Cita RB-7K3QM con Mateo.\nPara cambiarla; usa tu enlace",
   ahora: new Date("2027-01-20T10:00:00Z"),
 };
 
@@ -29,7 +29,7 @@ describe("generarIcs", () => {
   it("escapa comas, puntos y comas y saltos de línea", () => {
     const desplegado = ics.replace(/\r\n /g, "");
     expect(desplegado).toContain("LOCATION:Rúa do Exemplo\\, 12\\, 15001 A Coruña");
-    expect(desplegado).toContain("DESCRIPTION:Cita RB-7K3QM con Xoán.\\nPara cambiarla\\; usa tu enlace");
+    expect(desplegado).toContain("DESCRIPTION:Cita RB-7K3QM con Mateo.\\nPara cambiarla\\; usa tu enlace");
   });
 
   it("ninguna línea pasa de 75 octetos (con tildes incluidas)", () => {

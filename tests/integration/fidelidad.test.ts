@@ -26,14 +26,14 @@ async function fallo(p: Promise<unknown>): Promise<string> {
   }
 }
 
-// un cliente nuevo que viene esos días a esa hora con Xoán y se le marca atendido
+// un cliente nuevo que viene esos días a esa hora con Mateo y se le marca atendido
 async function cliente(email: string, fechas: string[], hora = "10:00") {
   let codigo = "";
   let id = 0;
   for (const f of fechas) {
     const r = await crearReserva(
       db,
-      { servicio: "corte", barbero: "xoan", inicio: en(f, hora).toISOString(), nombre: "Noa Vilar", email, consentimiento: true },
+      { servicio: "corte", barbero: "mateo", inicio: en(f, hora).toISOString(), nombre: "Noa Vilar", email, consentimiento: true },
       AHORA,
     );
     await aplicarAccion(db, r.codigo, "atendida", en(f, "13:55"));
@@ -73,7 +73,7 @@ describe("sellos y canjes", () => {
     const [sello] = await db.select().from(sellosFidelidad).where(eq(sellosFidelidad.clienteId, id));
     const r = await crearReserva(
       db,
-      { servicio: "corte", barbero: "iria", inicio: en("2027-02-13", "10:00").toISOString(), nombre: "Noa", email: "noa@example.com", consentimiento: true },
+      { servicio: "corte", barbero: "valentina", inicio: en("2027-02-13", "10:00").toISOString(), nombre: "Noa", email: "noa@example.com", consentimiento: true },
       AHORA,
     );
     const despues = en("2027-02-13", "10:40");
@@ -88,7 +88,7 @@ describe("sellos y canjes", () => {
   });
 
   it("con 8 sellos hay premio; canjearlo gasta 8 y no se puede canjear dos veces a la vez", async () => {
-    const { codigo, id } = await cliente("brais.f@example.com", DIAS, "11:00");
+    const { codigo, id } = await cliente("joel.f@example.com", DIAS, "11:00");
     expect(await tarjetaDe(db, id)).toMatchObject({ libres: 9, premiosListos: 1 });
     const res = await Promise.allSettled([canjearPremio(db, codigo), canjearPremio(db, codigo)]);
     expect(res.filter((x) => x.status === "fulfilled")).toHaveLength(1);

@@ -95,6 +95,8 @@ export const siteConfigSchema = z.object({
     colores: z.object({
       papel: colorHex,
       papelHondo: colorHex,
+      /** fondo de tarjetas y campos */
+      superficie: colorHex,
       tinta: colorHex,
       tintaSuave: colorHex,
       acento: colorHex,
@@ -102,7 +104,8 @@ export const siteConfigSchema = z.object({
       secundario: colorHex,
       sobreAcento: colorHex,
     }),
-    fuentes: z.object({ titulares: z.string(), cuerpo: z.string() }),
+    /** rotulo: la letra del letrero (logo y detalles); puede ser la misma que titulares */
+    fuentes: z.object({ titulares: z.string(), cuerpo: z.string(), rotulo: z.string() }),
   }),
 });
 

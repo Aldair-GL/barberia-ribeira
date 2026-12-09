@@ -48,8 +48,8 @@ describe("herramientas", () => {
   it("servicios y equipo, sin un solo correo o teléfono", async () => {
     const s = await ejecutarHerramienta(db, "ver_servicios", {}, AHORA);
     const e = await ejecutarHerramienta(db, "ver_equipo", {}, AHORA);
-    expect(s).toMatch(/Corte clásico \[corte\]: 16/);
-    expect(e).toMatch(/Iria \[iria\]/);
+    expect(s).toMatch(/Corte con fade \[corte\]: 16/);
+    expect(e).toMatch(/Valentina \[valentina\]/);
     expect(s + e).not.toMatch(/@|\+34|\d{9}/);
   });
 
@@ -59,13 +59,13 @@ describe("herramientas", () => {
   });
 
   it("busca huecos y valida los argumentos con Zod", async () => {
-    const h = await ejecutarHerramienta(db, "buscar_huecos", { servicio: "afeitado-navaja", barbero: "xoan", dias: 2 }, AHORA);
-    expect(h).toMatch(/Afeitado a navaja con Xoán/);
+    const h = await ejecutarHerramienta(db, "buscar_huecos", { servicio: "afeitado-navaja", barbero: "mateo", dias: 2 }, AHORA);
+    expect(h).toMatch(/Afeitado a navaja con Mateo/);
     expect(h).toMatch(/martes, 15 de diciembre \(hoy\): /);
     expect(await ejecutarHerramienta(db, "buscar_huecos", { servicio: "corte", dias: 30 }, AHORA)).toMatch(/^Error en los argumentos/);
     expect(await ejecutarHerramienta(db, "buscar_huecos", { servicio: "corte'; drop table clientes;--" }, AHORA)).toMatch(/^Error/);
     expect(await ejecutarHerramienta(db, "borrar_todo", {}, AHORA)).toMatch(/no existe/);
-    expect(await ejecutarHerramienta(db, "buscar_huecos", { servicio: "corte-infantil", barbero: "xoan" }, AHORA)).toMatch(/no hace/);
+    expect(await ejecutarHerramienta(db, "buscar_huecos", { servicio: "corte-infantil", barbero: "mateo" }, AHORA)).toMatch(/no hace/);
   });
 });
 
@@ -93,7 +93,7 @@ describe("conversación con un modelo falso", () => {
     expect(todo).not.toMatch(/lucia@|600123456/);
     expect(todo).toContain("[correo]");
     const resultado = enviado[1]!.find((m) => m.role === "tool");
-    expect(resultado?.content).toMatch(/Huecos para Corte clásico/);
+    expect(resultado?.content).toMatch(/Huecos para Corte con fade/);
   });
 
   it("si el modelo no para de pedir herramientas, corta a las cuatro vueltas", async () => {
@@ -134,7 +134,7 @@ describe("modo guiado", () => {
     expect(await responderGuiado(db, "¿Cuánto cuesta el rapado?", AHORA)).toMatch(/Rapado a máquina \[rapado\]: 9/);
     expect(await responderGuiado(db, "¿hay hueco para afeitado?", AHORA)).toMatch(/Huecos para Afeitado a navaja/);
     expect(await responderGuiado(db, "¿Hay hueco para corte y barba?", AHORA)).toMatch(/Huecos para Corte y barba/);
-    expect(await responderGuiado(db, "¿Hay hueco para un corte?", AHORA)).toMatch(/Huecos para Corte clásico/);
+    expect(await responderGuiado(db, "¿Hay hueco para un corte?", AHORA)).toMatch(/Huecos para Corte con fade/);
     expect(await responderGuiado(db, "¿Qué horario tenéis el sábado?", AHORA)).toMatch(/Horario habitual/);
     expect(await responderGuiado(db, "¿Dónde estáis?", AHORA)).toMatch(/Rúa do Exemplo/);
     expect(await responderGuiado(db, "cuéntame un chiste", AHORA)).toMatch(/sin IA/);
