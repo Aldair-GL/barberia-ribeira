@@ -1,6 +1,6 @@
 # Barbería Ribeira
 
-Web de reservas para una barbería de A Coruña. La hice como proyecto de portafolio y también como base para ofrecérsela a negocios que trabajan con cita: barberías, peluquerías, centros de estética o fisios.
+Web de reservas para una barbería latina de A Coruña: tema oscuro, neón y atardecer, más de calle que de catálogo. La hice como proyecto de portafolio y también como base para ofrecérsela a negocios que trabajan con cita: barberías, peluquerías, centros de estética o fisios.
 
 **El negocio es inventado.** La dirección, el teléfono, el equipo y las reseñas son de ejemplo, y la web lo avisa arriba del todo. Las citas que se reservan en la demo no van a ningún sitio.
 
@@ -47,7 +47,7 @@ Casi todo lo que cambia de un negocio a otro está en [`site.config.ts`](site.co
 
 El archivo se valida con Zod al arrancar, así que una errata da un mensaje claro en vez de una web rota.
 
-Lo demás son las fotos de `public/` y las fuentes, que están en `src/app/fuentes.ts`. Para una peluquería basta con cambiar «barbero» por «estilista» en los textos y poner `tipo: "HairSalon"`, que es lo que lee Google.
+Lo demás son las fotos de `public/` y las fuentes, que están en `src/app/fuentes.ts`. El tema oscuro no es obligatorio: un test comprueba que cualquier combinación de colores que pongas cumpla el contraste AA, así que se puede pasar a uno claro sin miedo. Para una peluquería basta con cambiar «barbero» por «estilista» en los textos y poner `tipo: "HairSalon"`, que es lo que lee Google.
 
 Una vez en marcha, los servicios, el equipo y los horarios se editan desde el panel. El config solo se usa para la primera carga.
 
