@@ -13,6 +13,7 @@ import {
   recordatorios,
   reservas,
   sellosFidelidad,
+  canjesFidelidad,
   servicios,
   type EstadoReserva,
 } from "../../src/server/db/schema";
@@ -231,6 +232,23 @@ export async function seedDb(db: Db, opciones: Opciones = {}): Promise<boolean> 
         .insert(sellosFidelidad)
         .values(completadas.slice(i, i + 500).map((r) => ({ clienteId: r.clienteId, reservaId: r.id, creadoEn: r.fin })));
     }
+
+    // canjes: cada cliente ya ha gastado sus premios, menos uno de cada cinco, que tiene
+    // uno pendiente para que el botón de canjear del panel se vea con datos de ejemplo
+    const porPremio = siteConfig.fidelidad.sellosParaPremio;
+    const sellosPorCliente = new Map<number, Date[]>();
+    for (const r of completadas.sort((a, b) => a.fin.getTime() - b.fin.getTime())) {
+      sellosPorCliente.set(r.clienteId, [...(sellosPorCliente.get(r.clienteId) ?? []), r.fin]);
+    }
+    const filasCanje = [...sellosPorCliente].flatMap(([clienteId, fechas], i) => {
+      const premios = Math.floor(fechas.length / porPremio) - (i % 5 === 0 ? 1 : 0);
+      return Array.from({ length: Math.max(0, premios) }, (_, k) => ({
+        clienteId,
+        sellosUsados: porPremio,
+        creadoEn: fechas[(k + 1) * porPremio - 1]!,
+      }));
+    });
+    if (filasCanje.length) await tx.insert(canjesFidelidad).values(filasCanje);
 
     const recordables = insertadas.filter((r) => r.estado !== "cancelada" && r.creadaEn < r.inicio);
     const filasRecordatorio = recordables.map((r) => {

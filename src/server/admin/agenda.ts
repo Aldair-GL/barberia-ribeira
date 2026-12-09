@@ -1,6 +1,6 @@
 import { and, asc, eq, gte, lt, ne } from "drizzle-orm";
 import type { Db } from "../db/connect";
-import { barberos, clientes, recordatorios, reservas, servicios, type EstadoReserva } from "../db/schema";
+import { barberos, clientes, recordatorios, reservas, sellosFidelidad, servicios, type EstadoReserva } from "../db/schema";
 import { ErrorDeDominio } from "../errores";
 import type { TipoCorreo } from "../correo/plantillas";
 
@@ -99,7 +99,13 @@ export async function aplicarAccion(
   return db.transaction(async (tx) => {
     const t = tx as unknown as Db;
     const [c] = await t
-      .select({ id: reservas.id, estado: reservas.estado, inicio: reservas.inicio, fin: reservas.fin })
+      .select({
+        id: reservas.id,
+        clienteId: reservas.clienteId,
+        estado: reservas.estado,
+        inicio: reservas.inicio,
+        fin: reservas.fin,
+      })
       .from(reservas)
       .where(eq(reservas.codigo, codigo))
       .for("update");
@@ -119,6 +125,15 @@ export async function aplicarAccion(
         .update(recordatorios)
         .set({ estado: "anulado" })
         .where(and(eq(recordatorios.reservaId, c.id), ne(recordatorios.estado, "enviado")));
+    }
+    // tarjeta de sellos: uno por cita atendida; si se corrige, el sello se va
+    if (estado === "completada") {
+      await t
+        .insert(sellosFidelidad)
+        .values({ clienteId: c.clienteId, reservaId: c.id, creadoEn: ahora })
+        .onConflictDoNothing({ target: sellosFidelidad.reservaId });
+    } else if (c.estado === "completada") {
+      await t.delete(sellosFidelidad).where(eq(sellosFidelidad.reservaId, c.id));
     }
     const aviso: TipoCorreo | null = accion === "confirmar" ? "confirmacion" : accion === "cancelar" ? "cancelacion" : null;
     return { estado, aviso };

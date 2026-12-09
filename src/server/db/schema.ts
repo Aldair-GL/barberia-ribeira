@@ -247,6 +247,21 @@ export const sellosFidelidad = pgTable(
   (t) => [index().on(t.clienteId)],
 );
 
+// Cada vez que alguien gasta un premio (p. ej. el noveno corte gratis). Sellos libres =
+// sellos − canjes × sellos por premio; así no hace falta borrar ni marcar sellos.
+export const canjesFidelidad = pgTable(
+  "canjes_fidelidad",
+  {
+    id: serial().primaryKey(),
+    clienteId: integer()
+      .notNull()
+      .references(() => clientes.id, { onDelete: "cascade" }),
+    sellosUsados: smallint().notNull(),
+    creadoEn: creadoEn(),
+  },
+  (t) => [check("canjes_sellos_ck", sql`${t.sellosUsados} > 0`), index().on(t.clienteId)],
+);
+
 export const admins = pgTable(
   "admins",
   {

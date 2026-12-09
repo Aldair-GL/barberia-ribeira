@@ -17,6 +17,7 @@ erDiagram
     reservas |o--o{ correos_enviados : genera
     reservas ||--o| sellos_fidelidad : "da un sello"
     clientes ||--o{ sellos_fidelidad : acumula
+    clientes ||--o{ canjes_fidelidad : gasta
     admins ||--o{ sesiones_admin : abre
 
     servicios {
@@ -99,6 +100,11 @@ erDiagram
         int cliente_id FK
         int reserva_id FK,UK
     }
+    canjes_fidelidad {
+        serial id PK
+        int cliente_id FK
+        smallint sellos_usados
+    }
     admins {
         serial id PK
         text email UK
@@ -136,3 +142,7 @@ Aunque dos peticiones lleguen a la vez y las dos vean el hueco libre, Postgres s
 **Los tokens solo se guardan como hash.** El enlace para cancelar o cambiar una cita lleva un token aleatorio que solo se ve una vez. En la base de datos queda su SHA-256: aunque alguien leyera la tabla, no podría usar los enlaces. Las sesiones del panel funcionan igual.
 
 **Borrado.** Un barbero, un servicio o un cliente con citas no se pueden borrar (`ON DELETE RESTRICT`): se desactivan. Los tokens, los recordatorios y los sellos se borran con su reserva.
+
+## Tarjeta de sellos
+
+Cada cita marcada como atendida inserta un sello (`reserva_id` es único, así que no se puede sellar dos veces) y si la marca se corrige, el sello se borra. Los premios no borran sellos: cada canje apunta en `canjes_fidelidad` cuántos sellos gastó, y los libres son `sellos − suma(sellos_usados)`. Así el historial queda completo aunque cambie el número de sellos por premio en `site.config.ts`.
