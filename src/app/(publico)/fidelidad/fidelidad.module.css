@@ -1,0 +1,57 @@
+.pagina {
+  display: grid;
+  gap: var(--esp-5);
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: var(--esp-6) var(--esp-4) var(--esp-7);
+}
+
+.pagina h1 {
+  font-size: var(--texto-xl);
+}
+
+.entrada {
+  color: var(--tinta-suave);
+  font-size: var(--texto-m);
+}
+
+.form {
+  display: grid;
+  gap: var(--esp-2);
+}
+
+.form label {
+  font-weight: 600;
+}
+
+.linea {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+}
+
+.codigo {
+  flex: 1 1 10rem;
+  min-height: var(--toque);
+  padding: 0 var(--esp-3);
+  border: 1px solid var(--tinta-suave);
+  border-radius: var(--radio);
+  background: color-mix(in srgb, var(--papel) 30%, white);
+  font-size: var(--texto-l);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.codigo[aria-invalid="true"] {
+  border-color: var(--acento);
+}
+
+.ayuda {
+  color: var(--tinta-suave);
+  font-size: var(--texto-s);
+}
+
+.error {
+  color: var(--acento-hondo);
+  font-weight: 600;
+}

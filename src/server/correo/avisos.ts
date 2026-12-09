@@ -32,6 +32,7 @@ export async function avisar(
       barbero: barberos.nombre,
       nombre: clientes.nombre,
       email: clientes.email,
+      clienteCodigo: clientes.codigo,
     })
     .from(reservas)
     .innerJoin(servicios, eq(servicios.id, reservas.servicioId))

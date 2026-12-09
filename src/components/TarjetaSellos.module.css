@@ -1,0 +1,58 @@
+.tarjeta {
+  max-width: 26rem;
+  padding: var(--esp-5);
+  border: 1px solid var(--filete);
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--papel-hondo) 50%, transparent) 6px 7px),
+    color-mix(in srgb, var(--papel) 60%, white);
+  box-shadow: 0 2px 0 var(--filete);
+}
+
+.titulo {
+  color: var(--secundario);
+  font-size: var(--texto-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.casillas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--esp-3);
+  margin: var(--esp-4) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.casillas li {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 2px dashed var(--filete);
+  border-radius: 50%;
+  color: var(--tinta-suave);
+  font-family: var(--fuente-titulares-pila);
+  font-size: var(--texto-l);
+}
+
+.casillas li[data-premio] {
+  border-color: var(--acento);
+  color: var(--acento);
+}
+
+/* el sello: tinta terracota algo torcida, como un tampón de verdad */
+.casillas li[data-sello] {
+  border: 3px double var(--acento);
+  color: var(--acento);
+  transform: rotate(-8deg);
+}
+
+.casillas li[data-sello]:nth-child(even) {
+  transform: rotate(6deg);
+}
+
+.resumen {
+  font-weight: 500;
+}

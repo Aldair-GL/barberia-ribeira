@@ -201,7 +201,7 @@ export function FlujoReserva({ servicios, equipo, ajustes }: { servicios: Servic
               {ajustes.fidelidad && (
                 <p className={styles.fidelidad}>
                   Tarjeta de sellos: tu código de cliente es <strong className="cifras">{resultado.clienteCodigo}</strong> (
-                  {ajustes.fidelidad}).
+                  {ajustes.fidelidad}). <Link href="/fidelidad">Ver mis sellos</Link>.
                 </p>
               )}
             </>

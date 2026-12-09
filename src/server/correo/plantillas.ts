@@ -16,13 +16,15 @@ export type DatosCorreo = {
   barbero: string;
   inicio: Date;
   precioCent: number;
+  /** código de la tarjeta de sellos; solo se menciona en la confirmación */
+  clienteCodigo?: string;
   /** enlace privado para gestionar la cita; null si no hace falta (cancelada) */
   enlace: string | null;
 };
 
 export type Correo = { asunto: string; texto: string; html: string };
 
-const { negocio, contacto, reservas, tema } = siteConfig;
+const { negocio, contacto, reservas, tema, fidelidad } = siteConfig;
 const c = tema.colores;
 
 const fmtDia = new Intl.DateTimeFormat("es-ES", {
@@ -71,6 +73,10 @@ export function componerCorreo(d: DatosCorreo): Correo {
   const gestion = d.enlace
     ? `Para cambiarla o cancelarla (hasta ${plazo} h antes): ${d.enlace}\nEse enlace es solo tuyo; no lo reenvíes.`
     : null;
+  const sellos =
+    d.tipo === "confirmacion" && fidelidad.activa && d.clienteCodigo
+      ? `Tarjeta de sellos: tu código de cliente es ${d.clienteCodigo}. Con ${fidelidad.sellosParaPremio} visitas, ${fidelidad.premio}. Consúltala en ${negocio.url}/fidelidad`
+      : null;
   const demo = negocio.esDemo
     ? `${negocio.nombre} es un negocio ficticio: este correo es parte de una demostración.`
     : null;
@@ -83,6 +89,7 @@ export function componerCorreo(d: DatosCorreo): Correo {
     ...lineas.map(([k, v]) => `${k}: ${v}`),
     "",
     ...(gestion ? [gestion, ""] : []),
+    ...(sellos ? [sellos, ""] : []),
     `${negocio.nombre}`,
     direccionEnUnaLinea,
     `Teléfono: ${contacto.telefono}`,
@@ -111,6 +118,7 @@ export function componerCorreo(d: DatosCorreo): Correo {
 <p style="margin:0 0 20px">${esc(t.entrada)}</p>
 <table role="presentation" style="border-collapse:collapse;border-top:1px dashed ${c.tintaSuave};border-bottom:1px dashed ${c.tintaSuave};width:100%"><tbody>${filas}</tbody></table>
 ${boton}
+${sellos ? `<p style="margin:20px 0 0;font-size:14px">${esc(sellos)}</p>` : ""}
 <p style="margin:28px 0 0;color:${c.tintaSuave};font-size:13px">${esc(negocio.nombre)} · ${esc(direccionEnUnaLinea)} · ${esc(contacto.telefono)}</p>
 ${demo ? `<p style="margin:8px 0 0;color:${c.tintaSuave};font-size:12px">${esc(demo)}</p>` : ""}
 </div></div></body></html>`;

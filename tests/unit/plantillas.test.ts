@@ -46,6 +46,11 @@ describe("plantillas de correo", () => {
     expect(guardado).toContain("[enlace privado, no se guarda]");
   });
 
+  it("la confirmación recuerda el código de la tarjeta de sellos; el resto de correos no", () => {
+    expect(componerCorreo({ ...base, clienteCodigo: "K7M2QX" }).texto).toContain("tu código de cliente es K7M2QX");
+    expect(componerCorreo({ ...base, tipo: "recordatorio", clienteCodigo: "K7M2QX" }).texto).not.toContain("K7M2QX");
+  });
+
   it("avisa de que el negocio es ficticio mientras sea una demo", () => {
     expect(componerCorreo(base).texto).toContain("negocio ficticio");
   });
