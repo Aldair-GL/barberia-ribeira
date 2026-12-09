@@ -80,6 +80,7 @@ export const siteConfigSchema = z.object({
   horario: horarioSemanalSchema,
   servicios: z.array(servicioSchema).min(1),
   equipo: z.array(profesionalSchema).min(1),
+  portada: z.object({ src: z.string().startsWith("/"), alt: z.string().min(5) }),
   galeria: z.array(z.object({ src: z.string().startsWith("/"), alt: z.string().min(5) })),
   resenas: z.array(z.object({ autor: z.string(), texto: z.string(), nota: z.number().int().min(1).max(5) })),
   fidelidad: z.object({

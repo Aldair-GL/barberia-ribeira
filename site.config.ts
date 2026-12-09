@@ -135,7 +135,13 @@ const siteConfig: SiteConfig = {
       },
     },
   ],
-  galeria: [],
+  portada: { src: "/fotos/portada.jpg", alt: "Barbero perfilando una barba con navaja junto a la ventana" },
+  galeria: [
+    { src: "/fotos/local-1.jpg", alt: "Sillones de barbero clásicos frente al espejo" },
+    { src: "/fotos/local-2.jpg", alt: "Herramientas de barbería sobre una toalla: tijeras, peines y navaja" },
+    { src: "/fotos/local-3.jpg", alt: "Afeitado con toalla caliente" },
+    { src: "/fotos/local-4.jpg", alt: "Detalle de un degradado recién hecho" },
+  ],
   resenas: [
     { autor: "Martín R.", nota: 5, texto: "Reservé desde el móvil en el bus y me atendieron a la hora exacta. El afeitado, de diez." },
     { autor: "Lucía P.", nota: 5, texto: "Llevo a mi hijo con Iria desde hace un año. Sale contento, y eso ya es mucho decir." },

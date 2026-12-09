@@ -1,13 +1,11 @@
-.pagina {
+/* ---------- portada ---------- */
+
+.portada {
+  display: grid;
+  gap: var(--esp-6);
   max-width: var(--ancho-pagina);
   margin-inline: auto;
-  padding: var(--esp-6) var(--esp-4) var(--esp-8);
-}
-
-.cabecera {
-  max-width: 44rem;
-  padding-bottom: var(--esp-7);
-  border-bottom: 1px solid var(--filete);
+  padding: var(--esp-6) var(--esp-4) 0;
 }
 
 .antetitulo {
@@ -27,47 +25,336 @@
   line-height: 1.4;
 }
 
-.seccion {
+.acciones {
   display: flex;
-  align-items: baseline;
+  flex-wrap: wrap;
   gap: var(--esp-3);
-  margin: var(--esp-7) 0 var(--esp-5);
+  margin-top: var(--esp-6);
 }
 
-.numero {
-  color: var(--acento);
-  font-family: var(--fuente-cuerpo-pila);
-  font-size: var(--texto-s);
-  font-variant-numeric: tabular-nums;
+.datos {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: var(--esp-5);
+  margin-top: var(--esp-6);
+  padding-top: var(--esp-4);
+  border-top: 1px solid var(--filete);
 }
+
+.datos dt {
+  color: var(--tinta-suave);
+  font-size: var(--texto-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.datos dd {
+  margin: 0;
+  font-family: var(--fuente-titulares-pila);
+  font-size: var(--texto-l);
+}
+
+.portadaFoto {
+  max-height: 70vh;
+}
+
+@media (min-width: 56rem) {
+  .portada {
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
+    padding-top: var(--esp-8);
+  }
+}
+
+/* ---------- carta de servicios ---------- */
 
 .carta {
-  max-width: 40rem;
+  max-width: 46rem;
   padding: 0;
   list-style: none;
 }
 
 .carta li {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: baseline;
-  gap: 0 var(--esp-2);
-  padding: var(--esp-3) 0;
+  padding: var(--esp-4) 0;
   border-bottom: 1px solid var(--filete);
 }
 
-.nombre {
-  font-weight: 500;
+.cartaLinea {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: var(--esp-2);
+}
+
+.cartaNombre {
+  font-size: var(--texto-l);
+}
+
+.cartaNombre a {
+  text-decoration: none;
+}
+
+.cartaNombre a:hover {
+  text-decoration: underline;
 }
 
 /* puntos guía entre el nombre y el precio, como en una carta */
 .guia {
+  min-width: var(--esp-4);
   border-bottom: 2px dotted var(--filete);
   transform: translateY(-0.3em);
 }
 
-.detalle {
-  grid-column: 1 / -1;
+.cartaPrecio {
+  font-family: var(--fuente-titulares-pila);
+  font-size: var(--texto-l);
+}
+
+.cartaDetalle {
+  max-width: var(--ancho-texto);
+  margin-top: var(--esp-1);
   color: var(--tinta-suave);
   font-size: var(--texto-s);
+}
+
+/* ---------- equipo ---------- */
+
+.equipo {
+  display: grid;
+  gap: var(--esp-7) var(--esp-5);
+  padding: 0;
+  list-style: none;
+}
+
+.equipo h3 {
+  font-size: var(--texto-xl);
+}
+
+/* en el móvil, foto pequeña al lado del texto: tres retratos a pantalla completa son demasiado scroll */
+.equipo li {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  grid-template-rows: auto auto 1fr auto;
+  column-gap: var(--esp-4);
+}
+
+.equipo li > :first-child {
+  grid-row: 1 / -1;
+  align-self: start;
+}
+
+.rol {
+  margin-top: var(--esp-1);
+  color: var(--acento);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.bio {
+  margin-top: var(--esp-2);
+  color: var(--tinta-suave);
+}
+
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: var(--toque);
+  margin-top: var(--esp-2);
+  font-weight: 600;
+}
+
+@media (min-width: 36rem) {
+  .equipo {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .equipo li {
+    display: block;
+  }
+
+  .rol {
+    margin-top: var(--esp-4);
+  }
+}
+
+@media (min-width: 56rem) {
+  .equipo {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- galería ---------- */
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--esp-3);
+  padding: 0;
+  list-style: none;
+}
+
+.galeria li:first-child {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 56rem) {
+  .galeria {
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: repeat(2, 15rem);
+  }
+
+  .galeria li > div {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .galeria li:first-child {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+
+  /* con cuatro fotos, la última ocupa el ancho de dos para que no quede un hueco */
+  .galeria li:nth-child(4):last-child {
+    grid-column: 2 / 4;
+  }
+}
+
+/* ---------- reseñas ---------- */
+
+.etiqueta {
+  display: inline-block;
+  margin-bottom: var(--esp-5);
+  padding: var(--esp-1) var(--esp-3);
+  border: 1px dashed var(--tinta-suave);
+  color: var(--tinta-suave);
+  font-size: var(--texto-xs);
+}
+
+.resenas {
+  display: grid;
+  gap: var(--esp-6);
+  padding: 0;
+  list-style: none;
+}
+
+.resenas blockquote p {
+  font-family: var(--fuente-titulares-pila);
+  font-size: var(--texto-l);
+  line-height: 1.3;
+}
+
+.resenas blockquote p::before {
+  content: "«";
+}
+
+.resenas blockquote p::after {
+  content: "»";
+}
+
+.resenas figcaption {
+  margin-top: var(--esp-3);
+  color: var(--tinta-suave);
+  font-size: var(--texto-s);
+}
+
+.estrellas {
+  margin-bottom: var(--esp-2);
+  color: var(--acento);
+  letter-spacing: 0.15em;
+}
+
+.estrellasVacias {
+  color: var(--filete);
+}
+
+@media (min-width: 56rem) {
+  .resenas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- horario y dirección ---------- */
+
+.dondeCuando {
+  display: grid;
+  gap: var(--esp-6);
+}
+
+.horario div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--esp-1) var(--esp-4);
+  padding: var(--esp-3) 0;
+  border-bottom: 1px solid var(--filete);
+}
+
+.horario dt {
+  font-weight: 600;
+}
+
+.horario dd {
+  margin: 0;
+}
+
+.cerrado {
+  color: var(--tinta-suave);
+}
+
+.direccion address {
+  font-size: var(--texto-l);
+  font-style: normal;
+  line-height: 1.5;
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+  margin-top: var(--esp-5);
+}
+
+.nota {
+  margin-top: var(--esp-3);
+  color: var(--tinta-suave);
+  font-size: var(--texto-xs);
+}
+
+@media (min-width: 56rem) {
+  .dondeCuando {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--esp-8);
+  }
+}
+
+/* ---------- cierre ---------- */
+
+.cierre {
+  display: grid;
+  justify-items: start;
+  gap: var(--esp-4);
+  max-width: var(--ancho-pagina);
+  margin: var(--esp-8) auto 0;
+  padding: var(--esp-7) var(--esp-5);
+  background: var(--secundario);
+  color: var(--sobre-acento);
+}
+
+.cierre p {
+  max-width: var(--ancho-texto);
+  opacity: 0.9;
+}
+
+.cierre :focus-visible {
+  outline-color: var(--sobre-acento);
+}
+
+@media (min-width: 56rem) {
+  .cierre {
+    padding: var(--esp-8);
+  }
 }
