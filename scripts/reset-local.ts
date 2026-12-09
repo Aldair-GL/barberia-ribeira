@@ -3,6 +3,7 @@
 import { mkdirSync, rmSync } from "node:fs";
 import { connect, resolveDatabaseUrl } from "../src/server/db/connect";
 import { migrateDb } from "./lib/migrate-db";
+import { adminDesdeEntorno } from "./lib/admin-entorno";
 import { seedDb } from "./lib/seed-db";
 
 async function main() {
@@ -20,6 +21,7 @@ async function main() {
   const { db, close, kind } = await connect(url);
   await migrateDb(db, kind);
   await seedDb(db);
+  await adminDesdeEntorno(db);
   await close();
   console.log("Base local recreada.");
 }

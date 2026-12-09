@@ -14,10 +14,12 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx --env-file-if-exists=.env.local scripts/migrate.ts",
     "db:seed": "tsx --env-file-if-exists=.env.local scripts/seed.ts",
-    "db:reset": "tsx --env-file-if-exists=.env.local scripts/reset-local.ts"
+    "db:reset": "tsx --env-file-if-exists=.env.local scripts/reset-local.ts",
+    "admin:crear": "tsx --env-file-if-exists=.env.local scripts/crear-admin.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
+    "@node-rs/argon2": "^2.2.2",
     "drizzle-orm": "^0.45.4",
     "next": "16.5.1",
     "react": "19.3.1",
