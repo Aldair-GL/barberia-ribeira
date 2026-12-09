@@ -25,6 +25,7 @@ Web de reservas para una barbería de A Coruña. La hice como proyecto de portaf
 - Un enlace privado en el correo para cambiar la hora o cancelar, hasta dos horas antes.
 - Correos de confirmación, cambio y cancelación, y un recordatorio la víspera.
 - Tarjeta de sellos: cada visita suma uno y con ocho, el noveno corte es gratis. Se consulta con el código de cliente, sin apps ni cuentas.
+- «Pregunta a la recepción»: un asistente que contesta sobre precios, horario, equipo y huecos libres con los datos reales de la agenda. Funciona con IA si hay clave y, si no, en modo guiado.
 
 **Para la barbería** (`/admin`)
 
@@ -89,6 +90,32 @@ Quería que costase cero euros al mes, y los planes gratuitos de Vercel, Neon y 
 
 El modelo de datos está explicado en [`docs/er.md`](docs/er.md).
 
+### El asistente, de solo lectura
+
+<img src="docs/capturas/07-asistente.jpg" alt="El asistente contestando qué huecos quedan para corte y barba" width="200" align="right">
+
+Quería que el asistente pudiera decir «quedan las 17:00 del jueves» con datos reales, pero sin darle a un modelo de lenguaje acceso a la base de datos de clientes. Así que hay varias barreras, una detrás de otra:
+
+1. **El modelo no escribe SQL.** Solo puede pedir una de cuatro herramientas (`ver_servicios`, `ver_equipo`, `ver_horario` y `buscar_huecos`). Sus argumentos pasan por Zod, y una herramienta inventada o con argumentos raros solo recibe un mensaje de error.
+2. **Rol de Postgres de solo lectura.** La migración `0004` crea vistas sin datos personales (servicios, equipo, horarios, cierres sin el motivo y tramos ocupados sin el cliente) y el rol `ribeira_asistente`, que solo puede leer esas vistas. Cada consulta del asistente va en una transacción `READ ONLY` con ese rol. En producción, lo mejor es darle `LOGIN` y una contraseña y usar `DATABASE_URL_ASISTENTE`. Así la conexión entra directamente con ese rol, porque con `SET ROLE` desde la conexión normal se puede volver atrás.
+3. **Nada personal sale hacia el proveedor.** Antes de enviar la conversación se borran los correos, los teléfonos y los enlaces privados que escriba el cliente, y lo que devuelven las herramientas tampoco los lleva. Hay un test que lo comprueba con un modelo falso.
+4. **Límites.**
+   - 500 caracteres por mensaje.
+   - Las 10 últimas intervenciones como historial.
+   - 4 vueltas de herramientas como mucho.
+   - 15 mensajes cada 10 minutos y 60 al día por persona.
+   - Un tope diario general para no gastar la cuota gratuita. Al llegar a él, el asistente pasa al modo guiado.
+
+Sin `IA_API_KEY` funciona en **modo guiado**: entiende preguntas sencillas por palabras clave y contesta con las mismas herramientas. Es como está la demo, y en ese modo no sale nada del servidor. Con clave usa Groq o Gemini (`IA_PROVEEDOR`), que tienen API compatible con la de OpenAI y plan gratuito. Si el proveedor falla, la respuesta llega igual, en modo guiado.
+
+Para darle a la cuenta del asistente su propio acceso en Neon, desde el editor SQL:
+
+```sql
+ALTER ROLE ribeira_asistente LOGIN PASSWORD 'una-contraseña-larga';
+```
+
+y en `DATABASE_URL_ASISTENTE` pon la misma cadena de conexión con ese usuario y esa contraseña.
+
 ## En local
 
 Hace falta Node 20.9 o superior (yo uso la 24).
@@ -128,6 +155,7 @@ npm run lint
 3. Importa el repo en Vercel y añade las variables de `.env.example`:
    - `DATABASE_URL`, `IP_HASH_SALT` y `CRON_SECRET` son obligatorias.
    - `RESEND_API_KEY` y `MAIL_FROM` hacen falta si quieres que los correos salgan de verdad.
+   - `IA_API_KEY` (y `DATABASE_URL_ASISTENTE`), si quieres el asistente con IA.
 4. El cron de `vercel.json` llama una vez al día a `/api/cron/diario`. Esa ruta manda los recordatorios del día siguiente y limpia los tokens caducados y los contadores viejos.
 
 ## Lo que se queda fuera
