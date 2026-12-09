@@ -12,6 +12,7 @@ import {
   index,
   integer,
   pgTable,
+  pgView,
   primaryKey,
   serial,
   smallint,
@@ -298,3 +299,50 @@ export const limitesPeticiones = pgTable(
   },
   (t) => [primaryKey({ columns: [t.clave, t.ventana] }), index().on(t.ventana)],
 );
+
+// ---------- vistas del asistente (creadas a mano en drizzle/0004) ----------
+// Solo columnas sin datos personales; el rol ribeira_asistente no puede leer nada más.
+
+export const vServicios = pgView("asistente_servicios", {
+  id: integer().notNull(),
+  slug: text().notNull(),
+  nombre: text().notNull(),
+  descripcion: text().notNull(),
+  duracionMin: smallint().notNull(),
+  precioCent: integer().notNull(),
+  orden: smallint().notNull(),
+}).existing();
+
+export const vBarberos = pgView("asistente_barberos", {
+  id: integer().notNull(),
+  slug: text().notNull(),
+  nombre: text().notNull(),
+  rol: text().notNull(),
+  bio: text().notNull(),
+  orden: smallint().notNull(),
+}).existing();
+
+export const vBarberoServicio = pgView("asistente_barbero_servicio", {
+  barberoId: integer().notNull(),
+  servicioId: integer().notNull(),
+}).existing();
+
+export const vHorarios = pgView("asistente_horarios", {
+  barberoId: integer().notNull(),
+  diaSemana: smallint().notNull(),
+  inicio: time().notNull(),
+  fin: time().notNull(),
+}).existing();
+
+export const vCierres = pgView("asistente_cierres", {
+  barberoId: integer(),
+  tipo: text().notNull(),
+  inicio: instante().notNull(),
+  fin: instante().notNull(),
+}).existing();
+
+export const vOcupacion = pgView("asistente_ocupacion", {
+  barberoId: integer().notNull(),
+  inicio: instante().notNull(),
+  fin: instante().notNull(),
+}).existing();

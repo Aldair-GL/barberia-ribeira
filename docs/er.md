@@ -146,3 +146,13 @@ Aunque dos peticiones lleguen a la vez y las dos vean el hueco libre, Postgres s
 ## Tarjeta de sellos
 
 Cada cita marcada como atendida inserta un sello (`reserva_id` es único, así que no se puede sellar dos veces) y si la marca se corrige, el sello se borra. Los premios no borran sellos: cada canje apunta en `canjes_fidelidad` cuántos sellos gastó, y los libres son `sellos − suma(sellos_usados)`. Así el historial queda completo aunque cambie el número de sellos por premio en `site.config.ts`.
+
+## Vistas del asistente
+
+La migración `0004_asistente_solo_lectura` crea seis vistas para el asistente con IA:
+- `asistente_servicios`, `asistente_barberos` y `asistente_barbero_servicio`, solo con lo que está activo;
+- `asistente_horarios`;
+- `asistente_cierres`, sin el motivo;
+- `asistente_ocupacion`, que dice qué barbero está ocupado y cuándo, sin la cita ni el cliente.
+
+El rol `ribeira_asistente` solo tiene `SELECT` sobre ellas. Las vistas se ejecutan con los permisos de su dueño, así que el rol no tiene acceso a ninguna tabla.

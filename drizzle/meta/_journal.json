@@ -29,6 +29,13 @@
       "when": 1796784736976,
       "tag": "0003_canjes_fidelidad",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796786288331,
+      "tag": "0004_asistente_solo_lectura",
+      "breakpoints": true
     }
   ]
 }
