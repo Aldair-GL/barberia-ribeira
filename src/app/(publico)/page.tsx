@@ -92,7 +92,7 @@ export default async function Inicio() {
             <li key={b.slug}>
               <Foto
                 src={b.foto}
-                alt={`Retrato de ${b.nombre}`}
+                alt={b.fotoAlt || `Foto de ${b.nombre}`}
                 monograma={b.nombre.charAt(0)}
                 sizes="(min-width: 56rem) 30vw, (min-width: 36rem) 45vw, 100vw"
               />

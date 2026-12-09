@@ -31,6 +31,7 @@ export const profesionalSchema = z.object({
   rol: z.string().min(2),
   bio: z.string().min(10),
   foto: z.string().startsWith("/"),
+  fotoAlt: z.string().min(5),
   servicios: z.array(slug).min(1),
   // si no se indica, trabaja el horario del local
   horario: horarioSemanalSchema.optional(),

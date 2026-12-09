@@ -50,6 +50,7 @@ export const barberos = pgTable("barberos", {
   rol: text().notNull(),
   bio: text().notNull(),
   foto: text().notNull(),
+  fotoAlt: text().notNull().default(""),
   activo: boolean().notNull().default(true),
   orden: smallint().notNull().default(0),
 });

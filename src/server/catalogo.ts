@@ -24,6 +24,7 @@ export type BarberoPublico = {
   rol: string;
   bio: string;
   foto: string;
+  fotoAlt: string;
   servicios: string[]; // slugs
 };
 
@@ -62,6 +63,7 @@ export async function obtenerEquipo(): Promise<BarberoPublico[]> {
         rol: barberos.rol,
         bio: barberos.bio,
         foto: barberos.foto,
+        fotoAlt: barberos.fotoAlt,
       })
       .from(barberos)
       .where(eq(barberos.activo, true))

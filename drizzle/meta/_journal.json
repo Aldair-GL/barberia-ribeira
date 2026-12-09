@@ -15,6 +15,13 @@
       "when": 1796780502212,
       "tag": "0001_sin_solapes",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796782134266,
+      "tag": "0002_texto_foto_barbero",
+      "breakpoints": true
     }
   ]
 }

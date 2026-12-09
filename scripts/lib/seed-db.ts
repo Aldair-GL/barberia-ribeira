@@ -90,7 +90,7 @@ export async function seedDb(db: Db, opciones: Opciones = {}): Promise<boolean> 
 
     const filasBarbero = await tx
       .insert(barberos)
-      .values(siteConfig.equipo.map(({ slug, nombre, rol, bio, foto }, orden) => ({ slug, nombre, rol, bio, foto, orden })))
+      .values(siteConfig.equipo.map(({ slug, nombre, rol, bio, foto, fotoAlt }, orden) => ({ slug, nombre, rol, bio, foto, fotoAlt, orden })))
       .returning();
 
     const equipo = siteConfig.equipo.map((p, i) => ({

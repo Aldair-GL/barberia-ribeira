@@ -1,0 +1,1 @@
+ALTER TABLE "barberos" ADD COLUMN "foto_alt" text DEFAULT '' NOT NULL;
