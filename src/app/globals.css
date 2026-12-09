@@ -1,0 +1,175 @@
+/* Tokens de la guía «Papel y navaja». Los colores llegan desde site.config.ts
+   como variables en el <html>; aquí van los valores por defecto y el resto de la escala. */
+
+:root {
+  --papel: #f4ede1;
+  --papel-hondo: #eae0cf;
+  --tinta: #2a2119;
+  --tinta-suave: #5c4f43;
+  --acento: #a2472a;
+  --acento-hondo: #843a22;
+  --secundario: #1f4d3a;
+  --sobre-acento: #fbf7f0;
+  --filete: color-mix(in srgb, var(--tinta) 20%, transparent);
+
+  --fuente-titulares-pila: var(--fuente-titulares), "Georgia", serif;
+  --fuente-cuerpo-pila: var(--fuente-cuerpo), system-ui, sans-serif;
+
+  /* escala de texto fluida: móvil primero, crece hasta escritorio */
+  --texto-xs: 0.8125rem;
+  --texto-s: 0.9375rem;
+  --texto-m: 1.0625rem;
+  --texto-l: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --texto-xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  --texto-xxl: clamp(2.5rem, 1.8rem + 3.6vw, 4.75rem);
+
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-5: 1.5rem;
+  --esp-6: 2rem;
+  --esp-7: 3rem;
+  --esp-8: 4.5rem;
+
+  --ancho-texto: 38rem;
+  --ancho-pagina: 72rem;
+  --radio: 2px;
+  --toque: 2.75rem; /* tamaño mínimo de cualquier cosa que se pulse */
+  --transicion: 160ms ease-out;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--fuente-cuerpo-pila);
+  font-size: var(--texto-m);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-titulares-pila);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--texto-xxl);
+}
+
+h2 {
+  font-size: var(--texto-xl);
+}
+
+h3 {
+  font-size: var(--texto-l);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--acento);
+}
+
+/* foco siempre visible al navegar con teclado */
+:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 3px;
+  border-radius: var(--radio);
+}
+
+::selection {
+  background: var(--acento);
+  color: var(--sobre-acento);
+}
+
+.saltar {
+  position: absolute;
+  left: var(--esp-3);
+  top: -10rem;
+  z-index: 100;
+  padding: var(--esp-2) var(--esp-4);
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.saltar:focus {
+  top: var(--esp-3);
+  color: var(--papel);
+}
+
+.aviso-demo {
+  padding: var(--esp-2) var(--esp-4);
+  border-bottom: 1px solid var(--filete);
+  background: var(--papel-hondo);
+  color: var(--tinta-suave);
+  font-size: var(--texto-xs);
+  text-align: center;
+}
+
+.cifras {
+  font-variant-numeric: tabular-nums;
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
