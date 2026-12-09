@@ -4,9 +4,12 @@ import { notFound } from "next/navigation";
 import siteConfig from "@config";
 import { precio } from "@/lib/formato";
 import { exigirAdmin } from "@/server/admin/auth";
+import { TarjetaSellos } from "@/components/TarjetaSellos";
 import { fichaCliente } from "@/server/admin/informes";
 import { getDb } from "@/server/db";
+import { tarjetaDe } from "@/server/fidelidad";
 import styles from "../../../admin.module.css";
+import { BotonCanjear } from "./BotonCanjear";
 
 export const metadata: Metadata = { title: "Ficha de cliente" };
 
@@ -29,8 +32,10 @@ const TIPO: Record<string, string> = {
 export default async function Ficha({ params }: PageProps<"/admin/clientes/[codigo]">) {
   await exigirAdmin();
   const { codigo } = await params;
-  const ficha = await fichaCliente(await getDb(), codigo.toUpperCase());
+  const db = await getDb();
+  const ficha = await fichaCliente(db, codigo.toUpperCase());
   if (!ficha) notFound();
+  const tarjeta = siteConfig.fidelidad.activa ? await tarjetaDe(db, ficha.cliente.id) : null;
   const { cliente, historial, correos } = ficha;
   const visitas = historial.filter((r) => r.estado === "completada");
   const gasto = visitas.reduce((a, r) => a + r.precioCent, 0);
@@ -76,6 +81,18 @@ export default async function Ficha({ params }: PageProps<"/admin/clientes/[codi
           <dd className="cifras">{new Intl.DateTimeFormat("es-ES", { timeZone: Z, month: "short", year: "numeric" }).format(cliente.creadoEn)}</dd>
         </div>
       </dl>
+
+      {tarjeta && (
+        <section className={styles.seccion} aria-labelledby="sellos">
+          <h2 id="sellos">Tarjeta de sellos</h2>
+          <TarjetaSellos tarjeta={tarjeta} titulo={`Tarjeta de ${cliente.nombre}`} />
+          <p className={styles.suave}>
+            {tarjeta.totalSellos} {tarjeta.totalSellos === 1 ? "sello" : "sellos"} en total. Se ponen solos al marcar una
+            cita como atendida.
+          </p>
+          {tarjeta.premiosListos > 0 && <BotonCanjear cliente={cliente.codigo} />}
+        </section>
+      )}
 
       <section className={styles.seccion} aria-labelledby="historial">
         <h2 id="historial">Citas</h2>

@@ -18,6 +18,7 @@ import {
 import { cerrarSesion, iniciarSesion } from "@/server/admin/sesiones";
 import { TAG_CATALOGO } from "@/server/catalogo";
 import { avisarConEnlaceNuevo, sinFallar } from "@/server/correo/avisos";
+import { canjearPremio } from "@/server/fidelidad";
 import { getDb } from "@/server/db";
 import { ErrorDeDominio } from "@/server/errores";
 import { hashIp } from "@/server/seguridad/limites";
@@ -190,4 +191,18 @@ export async function borrarCierreAccion(f: FormData) {
   const id = z.coerce.number().int().positive().parse(f.get("id"));
   await borrarCierre(await getDb(), id);
   refresh();
+}
+
+// ---------- tarjeta de sellos ----------
+
+export async function canjearAccion(_: Estado, f: FormData): Promise<Estado> {
+  await exigirAdmin();
+  try {
+    const codigo = z.string().regex(/^[A-Z2-9]{6}$/).parse(f.get("cliente"));
+    const t = await canjearPremio(await getDb(), codigo);
+    refresh();
+    return { ok: true, mensaje: `Premio canjeado. Le quedan ${t.libres} ${t.libres === 1 ? "sello" : "sellos"}.` };
+  } catch (e) {
+    return comoEstado(e);
+  }
 }
