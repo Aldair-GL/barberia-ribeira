@@ -60,7 +60,7 @@ describe("site.config.ts", () => {
   });
 
   it("las fuentes de src/app/fuentes.ts son las del config", () => {
-    const codigo = readFileSync(new URL("../src/app/fuentes.ts", import.meta.url), "utf8");
+    const codigo = readFileSync(new URL("../../src/app/fuentes.ts", import.meta.url), "utf8");
     for (const nombre of Object.values(siteConfig.tema.fuentes)) {
       expect(codigo, nombre).toContain(nombre.replaceAll(" ", "_"));
     }
