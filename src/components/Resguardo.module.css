@@ -1,0 +1,85 @@
+/* Tique de papel: dientes de sierra arriba y abajo hechos con una máscara,
+   sin imágenes. El fondo es un poco más claro que el papel de la página. */
+.resguardo {
+  --diente: 8px;
+  position: relative;
+  max-width: 28rem;
+  padding: calc(var(--esp-5) + var(--diente)) var(--esp-5);
+  background: color-mix(in srgb, var(--papel) 40%, white);
+  box-shadow: 0 1px 0 var(--filete);
+  -webkit-mask:
+    radial-gradient(circle at 50% 0, transparent calc(var(--diente) - 0.5px), #000 var(--diente)) top / calc(var(--diente) * 2)
+      51% repeat-x,
+    radial-gradient(circle at 50% 100%, transparent calc(var(--diente) - 0.5px), #000 var(--diente)) bottom /
+      calc(var(--diente) * 2) 51% repeat-x;
+  mask:
+    radial-gradient(circle at 50% 0, transparent calc(var(--diente) - 0.5px), #000 var(--diente)) top / calc(var(--diente) * 2)
+      51% repeat-x,
+    radial-gradient(circle at 50% 100%, transparent calc(var(--diente) - 0.5px), #000 var(--diente)) bottom /
+      calc(var(--diente) * 2) 51% repeat-x;
+}
+
+.cabecera {
+  padding-bottom: var(--esp-4);
+  border-bottom: 2px dashed var(--filete);
+  text-align: center;
+}
+
+.etiqueta {
+  color: var(--secundario);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.codigo {
+  margin-top: var(--esp-2);
+  font-family: var(--fuente-titulares-pila);
+  font-size: clamp(2.25rem, 10vw, 3rem);
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.lineas {
+  display: grid;
+  gap: var(--esp-2);
+  padding: var(--esp-4) 0;
+}
+
+.lineas div {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  gap: var(--esp-3);
+}
+
+.lineas dt {
+  color: var(--tinta-suave);
+  font-size: var(--texto-s);
+}
+
+.lineas dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.mayuscula::first-letter {
+  text-transform: uppercase;
+}
+
+.nota {
+  padding-top: var(--esp-4);
+  border-top: 2px dashed var(--filete);
+  color: var(--tinta-suave);
+  font-size: var(--texto-s);
+}
+
+.acciones {
+  display: grid;
+  gap: var(--esp-3);
+  margin-top: var(--esp-5);
+}
+
+.acciones > * {
+  justify-content: center;
+}
