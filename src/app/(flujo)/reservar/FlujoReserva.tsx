@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { BotonCalendario } from "@/components/BotonCalendario";
 import { Resguardo } from "@/components/Resguardo";
+import { diaSiguiente, fechaCorta, fechaLarga, SelectorHora, type DiaHuecos } from "@/components/SelectorHora";
 import { duracion, precio } from "@/lib/formato";
 import styles from "./reservar.module.css";
 
@@ -22,7 +23,7 @@ type Ajustes = {
   url: string;
   fidelidad: string | null;
 };
-type Dia = { fecha: string; huecos: { hora: string; inicio: string }[] };
+type Dia = DiaHuecos;
 type Resultado = {
   codigo: string;
   token: string;
@@ -60,8 +61,6 @@ export function FlujoReserva({ servicios, equipo, ajustes }: { servicios: Servic
   const elServicio = servicios.find((s) => s.slug === servicio) ?? null;
   const elBarbero = equipo.find((b) => b.slug === barbero) ?? null;
   const disponibles = equipo.filter((b) => servicio && b.servicios.includes(servicio));
-  const fmtDia = new Intl.DateTimeFormat("es-ES", { timeZone: "UTC", weekday: "short", day: "numeric" });
-  const fmtLargo = new Intl.DateTimeFormat("es-ES", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" });
 
   // al cambiar de paso, el foco va al título del paso nuevo (lectores de pantalla y teclado);
   // al cargar la página no, para no saltarse el título principal
@@ -226,15 +225,12 @@ export function FlujoReserva({ servicios, equipo, ajustes }: { servicios: Servic
     );
   }
 
-  const diaElegido = dias.find((d) => d.fecha === fecha);
-  const manana = diaElegido?.huecos.filter((h) => h.hora < "14:00") ?? [];
-  const tarde = diaElegido?.huecos.filter((h) => h.hora >= "14:00") ?? [];
   const ultimo = dias.at(-1)?.fecha;
   const puedeMas = dias.length > 0 && dias.length < ajustes.diasVista;
   const horaElegida = inicio
     ? new Intl.DateTimeFormat("es-ES", { timeZone: ajustes.zona, hour: "2-digit", minute: "2-digit" }).format(new Date(inicio))
     : null;
-  const fechaDe = (iso: string) => fmtLargo.format(new Date(`${iso}T12:00:00Z`));
+  const fechaDe = fechaLarga;
 
   // ---------- pasos ----------
   return (
@@ -251,7 +247,7 @@ export function FlujoReserva({ servicios, equipo, ajustes }: { servicios: Servic
           n={3}
           actual={paso}
           onClick={barbero ? () => irA(3) : undefined}
-          texto={inicio && fecha ? `${fmtDia.format(new Date(`${fecha}T12:00:00Z`))}, ${horaElegida}` : "Hora"}
+          texto={inicio && fecha ? `${fechaCorta(fecha)}, ${horaElegida}` : "Hora"}
         />
         <Miga n={4} actual={paso} texto="Tus datos" />
       </ol>
@@ -325,79 +321,16 @@ export function FlujoReserva({ servicios, equipo, ajustes }: { servicios: Servic
               {errorDisp}
             </p>
           )}
-          {cargando && dias.length === 0 ? (
-            <p className={styles.ayuda} role="status">
-              Buscando huecos libres…
-            </p>
-          ) : (
-            <>
-              <div className={styles.dias} role="group" aria-label="Día">
-                {dias.map((d) => (
-                  <button
-                    key={d.fecha}
-                    type="button"
-                    className={styles.dia}
-                    aria-pressed={fecha === d.fecha}
-                    aria-label={`${fechaDe(d.fecha)}${d.huecos.length ? "" : ", sin huecos"}`}
-                    disabled={d.huecos.length === 0}
-                    onClick={() => setFecha(d.fecha)}
-                  >
-                    {fmtDia
-                      .format(new Date(`${d.fecha}T12:00:00Z`))
-                      .split(" ")
-                      .map((p, i) => (
-                        <span key={i}>{p.replace(".", "")}</span>
-                      ))}
-                  </button>
-                ))}
-                {puedeMas && (
-                  <button
-                    type="button"
-                    className={`${styles.dia} ${styles.mas}`}
-                    disabled={cargando}
-                    onClick={() => iniciarCarga(servicio!, barbero!, sumarDia(ultimo!))}
-                  >
-                    {cargando ? "…" : "Más días"}
-                  </button>
-                )}
-              </div>
-
-              {diaElegido && (
-                <div className={styles.horas}>
-                  <p className={styles.fechaElegida}>{fechaDe(diaElegido.fecha)}</p>
-                  {diaElegido.huecos.length === 0 && <p className={styles.ayuda}>Ese día no quedan huecos.</p>}
-                  {[
-                    ["Mañana", manana],
-                    ["Tarde", tarde],
-                  ].map(([nombre, lista]) =>
-                    (lista as Dia["huecos"]).length ? (
-                      <fieldset key={nombre as string} className={styles.franja}>
-                        <legend>{nombre as string}</legend>
-                        <div className={styles.rejilla}>
-                          {(lista as Dia["huecos"]).map((h) => (
-                            <button
-                              key={h.inicio}
-                              type="button"
-                              className={`${styles.hora} cifras`}
-                              aria-pressed={inicio === h.inicio}
-                              onClick={() => elegirHora(h.inicio)}
-                            >
-                              {h.hora}
-                            </button>
-                          ))}
-                        </div>
-                      </fieldset>
-                    ) : null,
-                  )}
-                </div>
-              )}
-              {dias.length > 0 && dias.every((d) => d.huecos.length === 0) && (
-                <p className={styles.ayuda}>
-                  No quedan huecos en estos días. Prueba con más días o con {ajustes.cualquiera.toLowerCase()}.
-                </p>
-              )}
-            </>
-          )}
+          <SelectorHora
+            dias={dias}
+            fecha={fecha}
+            onFecha={setFecha}
+            elegida={inicio}
+            onHora={elegirHora}
+            cargando={cargando}
+            onMas={puedeMas ? () => iniciarCarga(servicio!, barbero!, diaSiguiente(ultimo!)) : undefined}
+            vacio={`No quedan huecos en estos días. Prueba con más días o con ${ajustes.cualquiera.toLowerCase()}.`}
+          />
         </section>
       )}
 
@@ -551,10 +484,4 @@ function estadoInicial(s: string | null, b: string | null, servicios: Servicio[]
 
 function mayuscula(s: string) {
   return s.charAt(0).toUpperCase() + s.slice(1);
-}
-
-function sumarDia(fecha: string): string {
-  const d = new Date(`${fecha}T12:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + 1);
-  return d.toISOString().slice(0, 10);
 }

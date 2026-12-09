@@ -1,0 +1,116 @@
+.ayuda {
+  color: var(--tinta-suave);
+}
+
+.dias {
+  display: flex;
+  gap: var(--esp-2);
+  margin-inline: calc(var(--esp-4) * -1);
+  padding: var(--esp-1) var(--esp-4) var(--esp-3);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+
+.dia {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 3.5rem;
+  min-height: 4rem;
+  padding: var(--esp-2) 0;
+  border: 1px solid var(--filete);
+  border-radius: var(--radio);
+  background: color-mix(in srgb, var(--papel) 50%, white);
+  line-height: 1.2;
+  scroll-snap-align: start;
+  cursor: pointer;
+}
+
+.dia span:first-child {
+  color: var(--tinta-suave);
+  font-size: var(--texto-xs);
+  text-transform: capitalize;
+}
+
+.dia span:last-child {
+  font-family: var(--fuente-titulares-pila);
+  font-size: var(--texto-l);
+}
+
+.dia[aria-pressed="true"] {
+  border-color: var(--acento);
+  background: var(--acento);
+  color: var(--sobre-acento);
+}
+
+.dia[aria-pressed="true"] span:first-child {
+  color: inherit;
+}
+
+.dia:disabled {
+  border-style: dashed;
+  background: transparent;
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.mas {
+  width: auto;
+  padding-inline: var(--esp-3);
+  font-size: var(--texto-s);
+  font-weight: 600;
+}
+
+.horas {
+  display: grid;
+  gap: var(--esp-4);
+}
+
+.fechaElegida {
+  font-weight: 600;
+}
+
+.fechaElegida::first-letter {
+  text-transform: uppercase;
+}
+
+.franja {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.franja legend {
+  margin-bottom: var(--esp-2);
+  color: var(--tinta-suave);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
+  gap: var(--esp-2);
+}
+
+.hora {
+  min-height: var(--toque);
+  border: 1px solid var(--filete);
+  border-radius: var(--radio);
+  background: color-mix(in srgb, var(--papel) 50%, white);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hora:hover {
+  border-color: var(--tinta);
+}
+
+.hora[aria-pressed="true"] {
+  border-color: var(--acento);
+  background: var(--acento);
+  color: var(--sobre-acento);
+}
