@@ -1,7 +1,9 @@
+import { after } from "next/server";
 import { z } from "zod";
+import { avisarSinFallar } from "@/server/correo/avisos";
 import { getDb } from "@/server/db";
 import { reglas } from "@/server/disponibilidad";
-import { cambiarCita, cancelarCita, huecosParaCambio } from "@/server/gestion";
+import { cambiarCita, cancelarCita, citaPorToken, huecosParaCambio } from "@/server/gestion";
 import { exigirJsonMismoOrigen, ipDe, json, leerJson, respuestaDeError } from "@/server/http";
 import { hashIp, limitar } from "@/server/seguridad/limites";
 
@@ -31,7 +33,16 @@ export async function POST(req: Request) {
       return json({ zona: reglas.zonaHoraria, dias: await huecosParaCambio(db, p.token, p.desde, p.dias) });
     }
     await limitar(db, `cita-cambio:${ip}`, 10, 600);
-    const cita = p.accion === "cambiar" ? await cambiarCita(db, p.token, new Date(p.inicio)) : await cancelarCita(db, p.token);
+    if (p.accion === "cambiar") {
+      const antes = await citaPorToken(db, p.token);
+      const cita = await cambiarCita(db, p.token, new Date(p.inicio));
+      if (antes && antes.inicio !== cita.inicio) after(() => avisarSinFallar(db, cita.codigo, "cambio", p.token));
+      return json({ cita });
+    }
+    const antes = await citaPorToken(db, p.token);
+    const cita = await cancelarCita(db, p.token);
+    // cancelar dos veces no manda dos correos
+    if (antes?.estado !== "cancelada") after(() => avisarSinFallar(db, cita.codigo, "cancelacion", null));
     return json({ cita });
   } catch (e) {
     return respuestaDeError(e);

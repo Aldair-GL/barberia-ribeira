@@ -1,3 +1,5 @@
+import { after } from "next/server";
+import { avisarSinFallar } from "@/server/correo/avisos";
 import { getDb } from "@/server/db";
 import { exigirJsonMismoOrigen, ipDe, json, leerJson, respuestaDeError } from "@/server/http";
 import { crearReserva } from "@/server/reservas";
@@ -13,6 +15,8 @@ export async function POST(req: Request) {
     await limitar(db, `reservar:${hashIp(ipDe(req))}`, 6, 600);
 
     const r = await crearReserva(db, datos);
+    // el correo sale después de responder: la persona ve su resguardo sin esperar a Resend
+    after(() => avisarSinFallar(db, r.codigo, "confirmacion", r.token));
     return json(
       {
         codigo: r.codigo,
