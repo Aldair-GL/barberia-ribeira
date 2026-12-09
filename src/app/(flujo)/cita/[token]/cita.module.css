@@ -1,0 +1,70 @@
+.pagina {
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: var(--esp-5) var(--esp-4) var(--esp-7);
+}
+
+.titulo {
+  font-size: var(--texto-xl);
+}
+
+.bloque {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-4);
+  margin-top: var(--esp-5);
+}
+
+.subtitulo {
+  font-size: var(--texto-l);
+}
+
+.subtitulo:focus {
+  outline: none;
+}
+
+.subtitulo:focus-visible {
+  outline: 2px solid var(--acento);
+}
+
+.ayuda {
+  color: var(--tinta-suave);
+  font-size: var(--texto-s);
+}
+
+.aviso {
+  display: grid;
+  gap: var(--esp-3);
+  justify-items: start;
+  margin-top: var(--esp-5);
+}
+
+.error {
+  padding: var(--esp-3) var(--esp-4);
+  border-left: 3px solid var(--acento);
+  background: color-mix(in srgb, var(--acento) 10%, var(--papel));
+  font-weight: 500;
+}
+
+.hecho {
+  padding: var(--esp-3) var(--esp-4);
+  border-left: 3px solid var(--secundario);
+  background: color-mix(in srgb, var(--secundario) 10%, var(--papel));
+  font-weight: 500;
+}
+
+.pie {
+  display: grid;
+  gap: var(--esp-3);
+  margin-top: var(--esp-2);
+}
+
+.pie > * {
+  justify-content: center;
+}
+
+/* cancelar es la acción que no tiene vuelta atrás: tinta oscura en vez del terracota habitual */
+.peligro {
+  border-color: var(--tinta);
+  background: var(--tinta);
+}

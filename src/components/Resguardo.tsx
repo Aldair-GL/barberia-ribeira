@@ -18,6 +18,14 @@ type Props = {
   children?: ReactNode;
 };
 
+// «confirmada» no se escribe: es lo normal
+const ESTADOS: Record<string, string> = {
+  pendiente: "Pendiente de confirmar",
+  cancelada: "Cancelada",
+  completada: "Atendida",
+  ausencia: "No se presentó",
+};
+
 const precio = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", trailingZeroDisplay: "stripIfInteger" });
 
 // El comprobante de la cita, con el borde troquelado de un tique de papel.
@@ -58,10 +66,10 @@ export function Resguardo({ datos, zona, titulo, nota, children }: Props) {
           <dt>Precio</dt>
           <dd className="cifras">{precio.format(datos.precioCent / 100)}, se paga en el local</dd>
         </div>
-        {datos.estado === "pendiente" && (
+        {ESTADOS[datos.estado] && (
           <div>
             <dt>Estado</dt>
-            <dd>Pendiente de confirmar</dd>
+            <dd className={datos.estado === "cancelada" ? styles.cancelada : undefined}>{ESTADOS[datos.estado]}</dd>
           </div>
         )}
       </dl>

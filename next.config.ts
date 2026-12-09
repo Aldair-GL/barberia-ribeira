@@ -36,7 +36,17 @@ const nextConfig: NextConfig = {
   // PGlite carga su WASM y sus extensiones desde su propia carpeta; si Next lo empaqueta, no las encuentra
   serverExternalPackages: ["@electric-sql/pglite"],
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
+    return [
+      { source: "/(.*)", headers: securityHeaders },
+      // el enlace privado de una cita no debe salir en el Referer ni en buscadores
+      {
+        source: "/cita/:token*",
+        headers: [
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
+    ];
   },
 };
 

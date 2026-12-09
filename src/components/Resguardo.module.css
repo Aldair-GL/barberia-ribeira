@@ -83,3 +83,16 @@
 .acciones > * {
   justify-content: center;
 }
+
+.cancelada {
+  color: var(--acento-hondo);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* una cita cancelada se ve tachada, como un tique anulado */
+.resguardo:has(.cancelada) .lineas dd:not(.cancelada) {
+  color: var(--tinta-suave);
+  text-decoration: line-through;
+}
