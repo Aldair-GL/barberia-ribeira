@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- el sol a franjas de la portada con una palmera delante -->
+  <defs>
+    <linearGradient id="sol" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd27a"/>
+      <stop offset=".45" stop-color="#ff9a3d"/>
+      <stop offset="1" stop-color="#ff4f9a"/>
+    </linearGradient>
+    <clipPath id="franjas">
+      <rect x="0" y="10" width="64" height="20"/>
+      <rect x="0" y="32" width="64" height="5"/>
+      <rect x="0" y="39.5" width="64" height="3.5"/>
+      <rect x="0" y="45.5" width="64" height="2.5"/>
+    </clipPath>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0d0a14"/>
+  <circle cx="32" cy="34" r="20" fill="url(#sol)" clip-path="url(#franjas)"/>
+  <rect x="8" y="50" width="48" height="2.5" rx="1.25" fill="#ff4f9a"/>
+  <g fill="#0d0a14">
+    <path d="M40.5 50c-.6-8.5-1.8-15.5-4.6-22.2l1.9-.8c2.9 7 4.2 14.2 4.8 23z"/>
+    <path d="M37.2 27.4c-3.6-3.4-8.6-4.4-13.3-2.4 4.2-.2 8 1 11 3.6z"/>
+    <path d="M37.4 27.2c1.7-4.6 6-7.4 11-7.2-4 1.4-6.9 4-8.7 7.6z"/>
+    <path d="M37 27.6c-1.8-4.8-5.6-7.8-10.6-8.2 4 1.8 6.8 4.8 8.2 8.8z"/>
+    <path d="M37.8 27.6c4.4-1.6 9.4-.4 12.6 3-3.8-1.6-8-2-11.8-.8z"/>
+    <path d="M37.2 28c-4 .2-7.6 2.8-9.2 6.6 2.4-2.6 5.6-4.2 9.4-4.4z"/>
+  </g>
+</svg>
