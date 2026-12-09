@@ -55,7 +55,7 @@ export function componerCorreo(d: DatosCorreo): Correo {
     },
     cancelacion: {
       asunto: `Cita cancelada · ${d.codigo}`,
-      entrada: `Tu cita del ${dia} a las ${hora} está cancelada. Gracias por avisar. Cuando quieras volver, reserva en ${negocio.url}/reservar`,
+      entrada: `Tu cita del ${dia} a las ${hora} ha quedado cancelada. Si no lo has pedido tú, llámanos. Cuando quieras volver, reserva en ${negocio.url}/reservar`,
     },
   }[d.tipo];
 

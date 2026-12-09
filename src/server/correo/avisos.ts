@@ -64,10 +64,29 @@ export async function avisar(
   return error === null;
 }
 
+/** Crea un enlace privado nuevo para la cita (del original solo queda el hash). */
+export async function nuevoEnlace(db: Db, reservaId: number, fin: Date, ahora = new Date()) {
+  const { token, hash } = nuevoToken();
+  await db.insert(tokensReserva).values({ reservaId, hash, caducaEn: new Date(fin.getTime() + 86400000), creadoEn: ahora });
+  return token;
+}
+
+/** Para avisos que salen desde el panel: el correo lleva un enlace recién creado. */
+export async function avisarConEnlaceNuevo(db: Db, codigo: string, tipo: TipoCorreo, transporte?: Transporte) {
+  const [r] = await db.select({ id: reservas.id, fin: reservas.fin }).from(reservas).where(eq(reservas.codigo, codigo));
+  if (!r) return false;
+  const token = tipo === "cancelacion" ? null : await nuevoEnlace(db, r.id, r.fin);
+  return avisar(db, codigo, tipo, token, transporte);
+}
+
 /** Igual que avisar, pero sin dejar escapar ningún error. Para usar dentro de after(). */
 export async function avisarSinFallar(...args: Parameters<typeof avisar>) {
+  await sinFallar(() => avisar(...args));
+}
+
+export async function sinFallar(fn: () => Promise<unknown>) {
   try {
-    await avisar(...args);
+    await fn();
   } catch (e) {
     console.error("Fallo al preparar un correo:", e);
   }
@@ -120,13 +139,7 @@ export async function procesarRecordatorios(
     if (!mio) continue; // otro proceso se lo ha llevado
 
     // el token original no se puede recuperar (solo hay hash): cada recordatorio lleva uno nuevo
-    const { token, hash } = nuevoToken();
-    await db.insert(tokensReserva).values({
-      reservaId: p.reservaId,
-      hash,
-      caducaEn: new Date(p.fin.getTime() + 86400000),
-      creadoEn: ahora,
-    });
+    const token = await nuevoEnlace(db, p.reservaId, p.fin, ahora);
     if (await avisar(db, p.codigo, "recordatorio", token, transporte)) {
       resumen.enviados++;
     } else {
