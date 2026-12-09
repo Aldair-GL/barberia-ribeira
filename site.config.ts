@@ -55,6 +55,7 @@ const siteConfig: SiteConfig = {
     antelacionMinMin: 60,
     diasVista: 30,
     cancelacionHastaMin: 120,
+    confirmacionManual: false,
   },
   horario: horarioLocal,
   servicios: [

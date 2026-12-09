@@ -77,6 +77,8 @@ export const siteConfigSchema = z.object({
     antelacionMinMin: z.number().int().min(0),
     diasVista: z.number().int().min(1).max(120),
     cancelacionHastaMin: z.number().int().min(0),
+    // si es true, las citas de la web entran como «pendiente» y el negocio las confirma desde el panel
+    confirmacionManual: z.boolean(),
   }),
   horario: horarioSemanalSchema,
   servicios: z.array(servicioSchema).min(1),
