@@ -29,6 +29,7 @@
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.3",
+    "@neon/config": "^1.14.18",
     "@secretlint/secretlint-rule-preset-recommend": "^13.1.0",
     "@types/node": "^24.19.4",
     "@types/react": "^19",
