@@ -17,7 +17,7 @@ type Props = {
 // Si la foto todavía no está en /public, en lugar de una imagen rota sale una lámina
 // con trama y una inicial. Así la web se puede adaptar a otro negocio antes de tener fotos.
 export function Foto({ src, alt, monograma, sizes, priority, className, proporcion = "retrato" }: Props) {
-  const existe = existsSync(path.join(process.cwd(), "public", src));
+  const existe = Boolean(src) && existsSync(path.join(process.cwd(), "public", src));
   const clases = [styles.marco, styles[proporcion], className].filter(Boolean).join(" ");
 
   if (!existe) {

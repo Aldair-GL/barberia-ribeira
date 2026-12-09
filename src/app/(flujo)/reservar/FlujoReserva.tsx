@@ -301,7 +301,13 @@ export function FlujoReserva({ servicios, equipo, ajustes }: { servicios: Servic
                   aria-pressed={barbero === b.slug}
                   onClick={() => elegirBarbero(b.slug)}
                 >
-                  <Image src={b.foto} alt="" width={48} height={48} className={styles.miniatura} />
+                  {b.foto ? (
+                    <Image src={b.foto} alt="" width={48} height={48} className={styles.miniatura} />
+                  ) : (
+                    <span className={styles.miniatura} aria-hidden="true">
+                      {b.nombre.charAt(0)}
+                    </span>
+                  )}
                   <span className={styles.opcionNombre}>{b.nombre}</span>
                   <span className={styles.opcionDetalle}>{b.rol}</span>
                 </button>
