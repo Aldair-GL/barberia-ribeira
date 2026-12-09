@@ -1,0 +1,103 @@
+.pagina {
+  display: grid;
+  gap: var(--esp-4);
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: var(--esp-6) var(--esp-4) var(--esp-7);
+}
+
+.pagina h1 {
+  font-size: var(--texto-xl);
+}
+
+.entrada {
+  color: var(--tinta-suave);
+}
+
+.chat {
+  display: grid;
+  gap: var(--esp-3);
+}
+
+.mensajes {
+  display: grid;
+  gap: var(--esp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mensajes li {
+  max-width: 88%;
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: 6px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.asistente {
+  justify-self: start;
+  border: 1px solid var(--filete);
+  background: color-mix(in srgb, var(--papel) 40%, white);
+}
+
+.usuario {
+  justify-self: end;
+  background: var(--secundario);
+  color: var(--papel);
+}
+
+.pensando {
+  color: var(--tinta-suave);
+  letter-spacing: 0.2em;
+}
+
+.sugerencias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sugerencia {
+  min-height: var(--toque);
+  padding: var(--esp-2) var(--esp-3);
+  border: 1px solid var(--tinta-suave);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tinta);
+  cursor: pointer;
+}
+
+.sugerencia:hover {
+  border-color: var(--acento);
+  color: var(--acento-hondo);
+}
+
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--esp-2);
+  align-items: end;
+}
+
+.campo {
+  min-height: var(--toque);
+  padding: var(--esp-2) var(--esp-3);
+  border: 1px solid var(--tinta-suave);
+  border-radius: var(--radio);
+  background: color-mix(in srgb, var(--papel) 30%, white);
+  resize: vertical;
+}
+
+.error {
+  color: var(--acento-hondo);
+  font-weight: 600;
+}
+
+.nota {
+  color: var(--tinta-suave);
+  font-size: var(--texto-s);
+}

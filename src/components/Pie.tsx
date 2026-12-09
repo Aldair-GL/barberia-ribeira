@@ -27,6 +27,9 @@ export function Pie() {
               </a>
             </li>
           ))}
+          <li>
+            <Link href="/asistente">Pregunta a la recepción</Link>
+          </li>
           {siteConfig.fidelidad.activa && (
             <li>
               <Link href="/fidelidad">Tarjeta de sellos</Link>

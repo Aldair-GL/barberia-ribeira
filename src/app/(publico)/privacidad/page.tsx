@@ -52,6 +52,14 @@ export default function Privacidad() {
         servicio que pides. No usamos tus datos para publicidad ni los vendemos.
       </p>
 
+      <h2>El asistente de la recepción</h2>
+      <p>
+        Lo que escribes en «Pregunta a la recepción» no se guarda. Si el asistente funciona con IA, la pregunta se envía al
+        proveedor de IA para que la conteste, pero antes se borran los correos, los teléfonos y los enlaces privados que
+        haya en el texto. El asistente solo puede consultar servicios, precios, horario y horas libres: no ve quién tiene
+        cita ni ningún dato de clientes.
+      </p>
+
       <h2>Cookies</h2>
       <p>
         Esta web no usa cookies de seguimiento ni analítica de terceros, y no carga nada de Google, Meta ni similares.
