@@ -118,6 +118,19 @@ ALTER ROLE ribeira_asistente LOGIN PASSWORD 'una-contraseña-larga';
 
 y en `DATABASE_URL_ASISTENTE` pon la misma cadena de conexión con ese usuario y esa contraseña.
 
+### Lighthouse
+
+Pasado en móvil sobre la demo publicada (diciembre de 2026):
+
+| Página | Rendimiento | Accesibilidad | Buenas prácticas | SEO |
+| --- | :-: | :-: | :-: | :-: |
+| Portada | 94 | 100 | 100 | 100 |
+| Reservar | 97 | 100 | 100 | 100 |
+| Tarjeta de sellos | 96 | 100 | 100 | 100 |
+| Pregunta a la recepción | 97 | 100 | 100 | 100 |
+
+La portada es la que más pesa por la foto grande y las fuentes; aun así no hay saltos de diseño (CLS 0).
+
 ## En local
 
 Hace falta Node 20.9 o superior (yo uso la 24).
