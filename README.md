@@ -2,10 +2,12 @@
 
 Web de reservas para una barbería latina de A Coruña: tema oscuro, neón y atardecer, más de calle que de catálogo. La hice como proyecto de portafolio y también como base para ofrecérsela a negocios que trabajan con cita: barberías, peluquerías, centros de estética o fisios.
 
+**Demo:** [barberia-ribeira.vercel.app](https://barberia-ribeira.vercel.app). Puedes reservar, consultar la tarjeta de sellos con el código `2HGDTF` o preguntar a la recepción.
+
 **El negocio es inventado.** La dirección, el teléfono, el equipo y las reseñas son de ejemplo, y la web lo avisa arriba del todo. Las citas que se reservan en la demo no van a ningún sitio.
 
 <p>
-  <img src="docs/capturas/00-inicio-escritorio.jpg" alt="Portada de la web en escritorio" width="640">
+  <img src="docs/capturas/00-inicio-escritorio.jpg" alt="Portada de la web en escritorio" width="100%">
 </p>
 
 <p>
