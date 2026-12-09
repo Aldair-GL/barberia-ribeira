@@ -26,6 +26,7 @@ const patterns = [
   [/\bgsk_[A-Za-z0-9]{20,}/, "clave de Groq"],
   [/\bre_[A-Za-z0-9]{8,}_[A-Za-z0-9]{16,}/, "clave de Resend"],
   [/\$argon2id\$v=\d+\$m=\d+/, "hash Argon2 (el del admin va en variables de entorno)"],
+  [/\$2[aby]\$\d{2}\$[./A-Za-z0-9]{53}/, "hash bcrypt"],
 ];
 
 for (const file of staged) {
