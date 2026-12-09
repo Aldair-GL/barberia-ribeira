@@ -107,7 +107,8 @@ const siteConfig: SiteConfig = {
       nombre: "Xoán",
       rol: "Fundador",
       bio: "Abrió Ribeira después de quince años detrás del sillón. Si pides afeitado a navaja, lo más seguro es que te toque él.",
-      foto: "/equipo/xoan.jpg",
+      foto: "/equipo/xoan.webp",
+      fotoAlt: "Manos de barbero entresacando el pelo con tijera y peine",
       servicios: ["corte", "corte-y-barba", "barba", "afeitado-navaja", "rapado"],
     },
     {
@@ -115,7 +116,8 @@ const siteConfig: SiteConfig = {
       nombre: "Iria",
       rol: "Barbera",
       bio: "Especialista en degradados y cortes con textura. Tiene buena mano con los peques.",
-      foto: "/equipo/iria.jpg",
+      foto: "/equipo/iria.webp",
+      fotoAlt: "Manos repasando un degradado con la máquina",
       servicios: ["corte", "corte-y-barba", "barba", "rapado", "corte-infantil"],
     },
     {
@@ -123,7 +125,8 @@ const siteConfig: SiteConfig = {
       nombre: "Brais",
       rol: "Barbero",
       bio: "El más nuevo del equipo. Barbas largas, perfilados y mucha conversación de fútbol.",
-      foto: "/equipo/brais.jpg",
+      foto: "/equipo/brais.webp",
+      fotoAlt: "Barbero perfilando con tijera la barba de un cliente",
       servicios: ["corte", "corte-y-barba", "barba", "afeitado-navaja", "rapado", "corte-infantil"],
       // solo trabaja por las tardes y los sábados
       horario: {
@@ -135,12 +138,12 @@ const siteConfig: SiteConfig = {
       },
     },
   ],
-  portada: { src: "/fotos/portada.jpg", alt: "Barbero perfilando una barba con navaja junto a la ventana" },
+  portada: { src: "/fotos/portada.webp", alt: "Barbero repasando con navaja el contorno del pelo de un cliente" },
   galeria: [
-    { src: "/fotos/local-1.jpg", alt: "Sillones de barbero clásicos frente al espejo" },
-    { src: "/fotos/local-2.jpg", alt: "Herramientas de barbería sobre una toalla: tijeras, peines y navaja" },
-    { src: "/fotos/local-3.jpg", alt: "Afeitado con toalla caliente" },
-    { src: "/fotos/local-4.jpg", alt: "Detalle de un degradado recién hecho" },
+    { src: "/fotos/local-1.webp", alt: "Sillón de barbero antiguo junto a una ventana con luz de tarde" },
+    { src: "/fotos/local-2.webp", alt: "Navaja, brocha y cuenco de afeitar" },
+    { src: "/fotos/local-3.webp", alt: "Sillones de barbero de cuero rojo frente al espejo" },
+    { src: "/fotos/local-4.webp", alt: "Tijeras y navaja sobre una mesa de madera" },
   ],
   resenas: [
     { autor: "Martín R.", nota: 5, texto: "Reservé desde el móvil en el bus y me atendieron a la hora exacta. El afeitado, de diez." },
